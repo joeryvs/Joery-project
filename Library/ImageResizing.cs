@@ -8,7 +8,7 @@ using System.Drawing.Printing;
 
 namespace Library
 {
-    class ImageResizing
+    public class ImageResizing
     {
 
         /// <summary>

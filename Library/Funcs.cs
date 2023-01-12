@@ -1,4 +1,6 @@
-﻿namespace Library
+﻿using System.Drawing.Imaging;
+
+namespace Library
 {
     public static class Funcs
     {
@@ -26,33 +28,32 @@
             ActualSaving(b, nameOfFile);
         }
 
-        public static void ActualSaving(Bitmap b, string fill, System.Drawing.Imaging.ImageFormat format)
+        public static void ActualSaving(Bitmap b, string fill, ImageFormat format)
         {
-            ;
             string extens = format.ToString();
             if (!Directory.Exists(DirPath)) Directory.CreateDirectory(DirPath);
             string filename = Path.Combine(DirPath, fill + $".{extens}");
             b.Save(filename, format);
         }
 
-        public static void ActualSaving(Bitmap d, string p) => ActualSaving(d, p, System.Drawing.Imaging.ImageFormat.Png);
+        public static void ActualSaving(Bitmap d, string p) => ActualSaving(d, p, ImageFormat.Png);
 
         public static PointF[] CreateHexagon(float w, float h)
         {
             const float angle = MathF.PI / 180 * 60;
             float cosinus = MathF.Cos(angle);
-            PointF[] listt = new PointF[7];
             float centX = w / 2;
             float centY = h / 2;
             float yOff = h / 4f;
-            listt[0] = new PointF(centX, 0);
-            listt[1] = new PointF(w, centY - yOff);
-            listt[2] = new PointF(w, centY + yOff);
-            listt[3] = new PointF(centX, h);
-            listt[4] = new PointF(0, centY + yOff);
-            listt[5] = new PointF(0, centY - yOff);
-            listt[6] = new PointF(centX, 0);
-            return listt;
+            List<PointF> points = new();
+            points.Add(new PointF(centX, 0));
+            points.Add(new PointF(w, centY - yOff));
+            points.Add(new PointF(w, centY + yOff));
+            points.Add(new PointF(centX, h));
+            points.Add(new PointF(0, centY + yOff));
+            points.Add(new PointF(0, centY - yOff));
+            points.Add(new PointF(centX, 0));
+            return points.ToArray();
         }
 
 

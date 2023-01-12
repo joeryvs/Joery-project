@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Drawing.Imaging;
+using Library;
 
 namespace PictureCreation
 {

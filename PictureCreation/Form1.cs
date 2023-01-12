@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Library;
 namespace PictureCreation
 {
     public partial class MainForm : Form
