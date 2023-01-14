@@ -1,34 +1,31 @@
 using System.Diagnostics;
+using System.Drawing.Imaging;
+using System.Drawing.Drawing2D;
 using Library;
 namespace PictureCreation
 {
     public partial class MainForm : Form
     {
-
+        MainFormHelpers helper;
         Random random = new Random();
         int fileIndex = 0;
         List<string> puns = new();
-        Brush drawingBrush;
-        Pen pen;
-        Color bgColor = Color.Yellow;
 
-        public Brush DrawingBrush { get => drawingBrush; set => drawingBrush = value; }
-        public Pen DrawingPen { get => pen; set => pen = value; }
 
         public MainForm()
         {
             InitializeComponent();
-
-
+            var drawingBrush = Brushes.Transparent;
+            var pen = new Pen(Color.Black, 5f);
+            helper = new MainFormHelpers() { pen = pen,brush = drawingBrush};
+            helper.bgColor = Color.Yellow;
             pen = Pens.Transparent;
-            drawingBrush = Brushes.Transparent;
-            pen = new Pen(Color.Black, 5f);
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
             ColorDialog cd = new ColorDialog();
             cd.ShowDialog();
-            this.bgColor = cd.Color;
+            helper.bgColor = cd.Color;
 
 
             const int width = 256;
@@ -66,35 +63,10 @@ namespace PictureCreation
 
         private void Canvas_Paint(object sender, PaintEventArgs e)
         {
-            Debug.WriteLine("canvas Beign drawn");
-            Graphics screen = e.Graphics;
-            screen.Clear(this.bgColor);
-
-            Rectangle DrawRect = e.ClipRectangle;
-            System.Drawing.Drawing2D.FillMode fm = System.Drawing.Drawing2D.FillMode.Winding;
-            float w = (float)DrawRect.Width;
-            float h = (float)DrawRect.Height;
-
-            System.Drawing.Drawing2D.GraphicsPath path = new();
-            path.Reset();
-            path.AddLines(Funcs.CreateHexagon(w, h));
-            path.FillMode = fm;
-            if (DrawingBrush != null)
-            {
-                screen.FillPath(DrawingBrush, path);
-            }
-            if (this.TransparentBox.Checked)
-            {
-                if (DrawingPen != null)
-                {
-                    screen.DrawPath(DrawingPen, path);
-                }
-            }
-            Debug.WriteLine("canvas succesfull drawn");
-            Funcs.DirPath = OutputDirString.Text;
+            helper.ShowPen = TransparentBox.Checked;
+            helper.Draww(e);
             return;
         }
-
 
         private void SaveFile(object sender, EventArgs e)
         {
@@ -122,7 +94,7 @@ namespace PictureCreation
                 Image im = Image.FromFile(fileWord);
                 if (im == null) return;
                 Debug.WriteLine(fileWord);
-                this.DrawingBrush = new TextureBrush(ImageResizing.ResizeImage(im, pb.Width, pb.Height));
+                helper.brush = new TextureBrush(ImageResizing.ResizeImage(im, pb.Width, pb.Height));
             }
             finally
             {
@@ -133,7 +105,8 @@ namespace PictureCreation
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            Funcs.DirPath = OutputDirString.Text;
+            TextBox t = (TextBox)sender;    
+            Funcs.DirPath = t.Text;
         }
 
         private void UpdatePicBox(object sender, EventArgs e)
@@ -150,17 +123,17 @@ namespace PictureCreation
 
 
             PictureBox p = Canvas;
-
+            
             for (int col = 1; col < 177; col++)
             {
-                DrawingBrush = null;
+                helper.brush = null;
                 KnownColor kc = (KnownColor)col;
                 if (kc == null) continue;
                 Color realCol = Color.FromKnownColor(kc);
                 //Pen any = new Pen(realCol,15f);
                 //DrawingPen = any;
                 SolidBrush sb = new(realCol);
-                DrawingBrush = sb;
+                helper.brush = sb;
                 p.Invalidate();
                 Funcs.ToSave(kc.ToString(), p);
             }
