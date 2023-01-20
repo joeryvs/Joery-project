@@ -10,45 +10,64 @@ namespace PictureCreation
         public Pen pen;
         public Color bgColor;
         public bool ShowPen = false;
-        public Shape shape = Shape.hexogon;
+        public Shape shape = Shape.Hexagon;
+        Dictionary<string, Shape> theShapes;
+
+        public MainFormHelpers()
+        {
+            theShapes = new();
+            for (int i = 0; i < 3; i++)
+            {
+                Shape s = (Shape)i;
+                theShapes.Add(s.ToString(), s);
+            }
+        }
 
         public enum Shape
         {
-            hexogon,
-            circle,
-            square,
+            Hexagon,
+            Circle,
+            Square,
+        }
+        public void ChangeShape(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+            {
+                return;
+            }
+            bool x = Enum.TryParse(input, out this.shape);
         }
         public void Draww(PaintEventArgs e)
         {
             Debug.WriteLine("canvas Beign drawn");
             Graphics screen = e.Graphics;
             screen.Clear(bgColor);
-
+            
             Rectangle DrawRect = e.ClipRectangle;
             FillMode fm = FillMode.Winding;
             float w = (float)DrawRect.Width;
             float h = (float)DrawRect.Height;
             switch (shape)
             {
-                case Shape.hexogon:
+                case Shape.Hexagon:
+                    GraphicsPath path = new();
+                    path.Reset();
+                    path.AddLines(Funcs.CreateHexagon(w, h));
+                    path.FillMode = fm;
+                    if (brush != null)
+                    {
+                        screen.FillPath(brush, path);
+                    }
+                    if (ShowPen)
+                    {
+                        if (pen != null)
+                        {
+                            screen.DrawPath(pen, path);
+                        }
+                    }
+                    Debug.WriteLine("canvas succesfull drawn");
                     break;
-            GraphicsPath path = new();
-            path.Reset();
-            path.AddLines(Funcs.CreateHexagon(w, h));
-            path.FillMode = fm;
-            if (brush != null)
-            {
-                screen.FillPath(brush, path);
-            }
-            if (ShowPen)
-            {
-                if (pen != null)
-                {
-                    screen.DrawPath(pen, path);
-                }
-            }
-            Debug.WriteLine("canvas succesfull drawn");
-                case Shape.circle:
+                case Shape.Circle:
                     if (brush != null)
                     {
                         screen.FillEllipse(brush, DrawRect);
@@ -61,7 +80,7 @@ namespace PictureCreation
                         }
                     }
                     break;
-                case Shape.square:
+                case Shape.Square:
                     if (brush != null)
                     {
                         screen.FillRectangle(brush, DrawRect);

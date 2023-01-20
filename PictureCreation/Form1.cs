@@ -1,7 +1,5 @@
-using System.Diagnostics;
-using System.Drawing.Imaging;
-using System.Drawing.Drawing2D;
 using Library;
+using System.Diagnostics;
 namespace PictureCreation
 {
     public partial class MainForm : Form
@@ -15,17 +13,20 @@ namespace PictureCreation
         public MainForm()
         {
             InitializeComponent();
-            var drawingBrush = Brushes.Transparent;
-            var pen = new Pen(Color.Black, 5f);
-            helper = new MainFormHelpers() { pen = pen,brush = drawingBrush};
+            Brush drawingBrush = Brushes.Transparent;
+            Pen pen = new Pen(Color.Black, 5f);
+            helper = new MainFormHelpers() { pen = pen, brush = drawingBrush };
             helper.bgColor = Color.Yellow;
-            pen = Pens.Transparent;
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
-            ColorDialog cd = new ColorDialog();
-            cd.ShowDialog();
-            helper.bgColor = cd.Color;
+            DialogResult result = FullColor.ShowDialog();
+
+            if (result.HasFlag(DialogResult.OK))
+            {
+                helper.bgColor = FullColor.Color;
+            }
+            else helper.bgColor = Color.White;
 
 
             const int width = 256;
@@ -63,6 +64,7 @@ namespace PictureCreation
 
         private void Canvas_Paint(object sender, PaintEventArgs e)
         {
+            object? w = listBox1.SelectedItem;
             helper.ShowPen = TransparentBox.Checked;
             helper.Draww(e);
             return;
@@ -105,7 +107,7 @@ namespace PictureCreation
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            TextBox t = (TextBox)sender;    
+            TextBox t = (TextBox)sender;
             Funcs.DirPath = t.Text;
         }
 
@@ -123,7 +125,7 @@ namespace PictureCreation
 
 
             PictureBox p = Canvas;
-            
+
             for (int col = 1; col < 177; col++)
             {
                 helper.brush = null;
@@ -176,5 +178,14 @@ namespace PictureCreation
         {
             Canvas.Invalidate();
         }
+
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            object? w = listBox1.SelectedItem;
+            ListBox.SelectedObjectCollection? q = listBox1.SelectedItems;
+
+            System.Diagnostics.Debug.WriteLine(w.GetType());
+        }
+
     }
 }
