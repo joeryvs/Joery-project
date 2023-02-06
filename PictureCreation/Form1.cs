@@ -24,7 +24,7 @@ namespace PictureCreation
             {
                 s[i] = shapes[i];
             }
-            this.listBox1.Items.AddRange(s);
+            this.ShapeBox.Items.AddRange(s);
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
@@ -72,7 +72,7 @@ namespace PictureCreation
 
         private void Canvas_Paint(object sender, PaintEventArgs e)
         {
-            object w = listBox1.SelectedItem;
+            object w = ShapeBox.SelectedItem;
             if (w != null)
             {
                 helper.ChangeShape(w.ToString());
@@ -134,22 +134,18 @@ namespace PictureCreation
 
         async private void LargeTimeIntesifeFunction()
         {
-
-
             PictureBox p = Canvas;
-
-            for (int col = 1; col < 177; col++)
+            KnownColor[] qw = Enum.GetValues<KnownColor>();
+            if (qw == null) return;
+            foreach (KnownColor item in qw)
             {
                 helper.brush = null;
-                KnownColor kc = (KnownColor)col;
-                if (kc == null) continue;
-                Color realCol = Color.FromKnownColor(kc);
-                //Pen any = new Pen(realCol,15f);
-                //DrawingPen = any;
+                if (item == null) continue;
+                Color realCol = Color.FromKnownColor(item);
                 SolidBrush sb = new(realCol);
                 helper.brush = sb;
                 p.Invalidate();
-                Funcs.ToSave(kc.ToString(), p);
+                Funcs.ToSave(item.ToString(), p);
             }
             this.Close();
             return;
@@ -193,11 +189,16 @@ namespace PictureCreation
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            object? w = listBox1.SelectedItem;
-            ListBox.SelectedObjectCollection? q = listBox1.SelectedItems;
+            object? w = ShapeBox.SelectedItem;
+            ListBox.SelectedObjectCollection? q = ShapeBox.SelectedItems;
 
             System.Diagnostics.Debug.WriteLine(w.GetType());
         }
 
+        private void PenWidth_ValueChanged(object sender, EventArgs e)
+        {
+            NumericUpDown numericUpDown = (NumericUpDown)sender;
+            helper.pen = new Pen(Color.Black, (float)numericUpDown.Value);
+        }
     }
 }

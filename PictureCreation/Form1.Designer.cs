@@ -41,13 +41,15 @@
             this.button1 = new System.Windows.Forms.Button();
             this.DirButton = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.listBox1 = new System.Windows.Forms.ListBox();
+            this.PenWidth = new System.Windows.Forms.NumericUpDown();
+            this.ShapeBox = new System.Windows.Forms.ListBox();
             this.FullColor = new System.Windows.Forms.ColorDialog();
             ((System.ComponentModel.ISupportInitialize)(this.Canvas)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CanvasWidth)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CanvasHeight)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.PenWidth)).BeginInit();
             this.SuspendLayout();
             // 
             // Canvas
@@ -195,25 +197,51 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.listBox1);
+            this.panel2.Controls.Add(this.PenWidth);
+            this.panel2.Controls.Add(this.ShapeBox);
             this.panel2.Location = new System.Drawing.Point(593, 35);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(200, 208);
             this.panel2.TabIndex = 6;
             // 
-            // listBox1
+            // PenWidth
             // 
-            this.listBox1.FormattingEnabled = true;
-            this.listBox1.ItemHeight = 20;
-            this.listBox1.Items.AddRange(new object[] {
-            "Hexagons",
-            "Circle",
-            "Square"});
-            this.listBox1.Location = new System.Drawing.Point(47, 0);
-            this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(150, 104);
-            this.listBox1.TabIndex = 0;
-            this.listBox1.SelectedIndexChanged += new System.EventHandler(this.listBox1_SelectedIndexChanged);
+            this.PenWidth.DecimalPlaces = 4;
+            this.PenWidth.Increment = new decimal(new int[] {
+            25,
+            0,
+            0,
+            131072});
+            this.PenWidth.Location = new System.Drawing.Point(47, 110);
+            this.PenWidth.Maximum = new decimal(new int[] {
+            40,
+            0,
+            0,
+            0});
+            this.PenWidth.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.PenWidth.Name = "PenWidth";
+            this.PenWidth.Size = new System.Drawing.Size(150, 27);
+            this.PenWidth.TabIndex = 1;
+            this.PenWidth.Value = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.PenWidth.ValueChanged += new System.EventHandler(this.PenWidth_ValueChanged);
+            // 
+            // ShapeBox
+            // 
+            this.ShapeBox.FormattingEnabled = true;
+            this.ShapeBox.ItemHeight = 20;
+            this.ShapeBox.Location = new System.Drawing.Point(47, 0);
+            this.ShapeBox.Name = "ShapeBox";
+            this.ShapeBox.Size = new System.Drawing.Size(150, 104);
+            this.ShapeBox.TabIndex = 0;
+            this.ShapeBox.SelectedIndexChanged += new System.EventHandler(this.listBox1_SelectedIndexChanged);
             // 
             // FullColor
             // 
@@ -236,6 +264,7 @@
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.PenWidth)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -255,7 +284,8 @@
         private Button EndingButton;
         private Button button1;
         private Panel panel2;
-        private ListBox listBox1;
+        private ListBox ShapeBox;
         private ColorDialog FullColor;
+        private NumericUpDown PenWidth;
     }
 }
