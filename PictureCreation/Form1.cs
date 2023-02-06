@@ -17,6 +17,14 @@ namespace PictureCreation
             Pen pen = new Pen(Color.Black, 5f);
             helper = new MainFormHelpers() { pen = pen, brush = drawingBrush };
             helper.bgColor = Color.Yellow;
+            object r = MainFormHelpers.Shape.Circle;
+            MainFormHelpers.Shape[] shapes = Enum.GetValues<MainFormHelpers.Shape>();
+            object[] s = new object[shapes.Length];
+            for (int i = 0; i < shapes.Length; i++)
+            {
+                s[i] = shapes[i];
+            }
+            this.listBox1.Items.AddRange(s);
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
@@ -64,7 +72,11 @@ namespace PictureCreation
 
         private void Canvas_Paint(object sender, PaintEventArgs e)
         {
-            object? w = listBox1.SelectedItem;
+            object w = listBox1.SelectedItem;
+            if (w != null)
+            {
+                helper.ChangeShape(w.ToString());
+            }
             helper.ShowPen = TransparentBox.Checked;
             helper.Draww(e);
             return;
