@@ -47,18 +47,42 @@ namespace PictureCreation
             Canvas.Invalidate();
 
 
-            FolderBrowserDialog fbd = new();
-            DirectoryInfo di = new(Directory.GetCurrentDirectory());
-            for (int i = 0; i < 3; i++)
-                di = di.Parent ?? di;
-            char sep = System.IO.Path.DirectorySeparatorChar;
+            //DirectoryInfo di = new(Directory.GetCurrentDirectory());
+            //for (int i = 0; i < 3; i++)
+            //    di = di.Parent ?? di;
 
-            string dirrrr = Path.Combine(di.FullName, $"onlinefotos");
-            fbd.SelectedPath = dirrrr;
-            fbd.ShowDialog();
-            Debug.WriteLine(fbd.SelectedPath);
-            dirrrr = fbd.SelectedPath;
-            if (System.IO.Directory.Exists(dirrrr) is false)
+            //string dirrrr = Path.Combine(di.FullName, $"onlinefotos");
+            //fbd.SelectedPath = dirrrr;
+            DialogResult t = PictureFolder.ShowDialog();
+            Debug.WriteLine(t);
+            switch (t)
+            {
+                case DialogResult.None:
+                    break;
+                case DialogResult.OK:
+                    break;
+                case DialogResult.Cancel:
+                    break;
+                case DialogResult.Abort:
+                    break;
+                case DialogResult.Retry:
+                    break;
+                case DialogResult.Ignore:
+                    break;
+                case DialogResult.Yes:
+                    break;
+                case DialogResult.No:
+                    break;
+                case DialogResult.TryAgain:
+                    break;
+                case DialogResult.Continue:
+                    break;
+                default:
+                    break;
+            }
+            Debug.WriteLine(PictureFolder.SelectedPath);
+            string dirrrr = PictureFolder.SelectedPath;
+            if (!System.IO.Directory.Exists(dirrrr))
             {
                 throw new DirectoryNotFoundException("hello smart person");
             }
@@ -72,11 +96,11 @@ namespace PictureCreation
 
         private void Canvas_Paint(object sender, PaintEventArgs e)
         {
-            object w = ShapeBox.SelectedItem;
-            if (w != null)
-            {
-                helper.ChangeShape(w.ToString());
-            }
+            //object w = ShapeBox.SelectedItem;
+            //if (w != null)
+            //{
+            //    helper.ChangeShape(w.ToString());
+            //}
             helper.ShowPen = TransparentBox.Checked;
             helper.Draww(e);
             return;
@@ -103,7 +127,6 @@ namespace PictureCreation
             PictureBox pb = Canvas;
             try
             {
-
                 if (File.Exists(fileWord) is false) return;
                 Image im = Image.FromFile(fileWord);
                 if (im == null) return;
@@ -142,12 +165,14 @@ namespace PictureCreation
                 helper.brush = null;
                 if (item == null) continue;
                 Color realCol = Color.FromKnownColor(item);
-                SolidBrush sb = new(realCol);
+                SolidBrush sb = new SolidBrush(realCol);
                 helper.brush = sb;
                 p.Invalidate();
+                //Thread.Sleep(50);
                 Funcs.ToSave(item.ToString(), p);
+                Thread.Sleep(40);
             }
-            this.Close();
+            //this.Close();
             return;
         }
 
@@ -159,8 +184,8 @@ namespace PictureCreation
 
         private void ChooseDirButtonClick(object sender, EventArgs e)
         {
-            FolderBrowserDialog fbd = new();
-            fbd.ShowDialog();
+            FolderBrowserDialog fbd = PictureFolder;
+            DialogResult temp = fbd.ShowDialog();
             Debug.WriteLine(fbd.SelectedPath);
             AssingMapStuff(fbd.SelectedPath);
         }
@@ -171,10 +196,10 @@ namespace PictureCreation
             foreach (string item in art)
             {
                 puns.Add(item);
-                System.Diagnostics.Debug.WriteLine(item);
+                Debug.WriteLine(item);
             }
             fileIndex = 0;
-            Debug.WriteLine($"puns has {puns.Count} members");
+            Debug.WriteLine($"{nameof(puns)} has {puns.Count} members");
         }
 
         private void EndingButton_Click(object sender, EventArgs e)
@@ -191,8 +216,13 @@ namespace PictureCreation
         {
             object? w = ShapeBox.SelectedItem;
             ListBox.SelectedObjectCollection? q = ShapeBox.SelectedItems;
+            var t = ShapeBox.SelectionMode;
 
             System.Diagnostics.Debug.WriteLine(w.GetType());
+            if (w != null)
+            {
+                helper.ChangeShape(w.ToString());
+            }
         }
 
         private void PenWidth_ValueChanged(object sender, EventArgs e)

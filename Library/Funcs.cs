@@ -14,8 +14,13 @@ namespace Library
         public static void ToSave(string nameOfFile, PictureBox canv)
         {
             Bitmap b = new Bitmap(canv.Width, canv.Height);
-            canv.DrawToBitmap(b, new Rectangle(0, 0, canv.Width, canv.Height));
-            b.MakeTransparent();
+            canv.DrawToBitmap(b, new Rectangle(Point.Empty,canv.Size));
+            //b.MakeTransparent();
+            bool isSolidColor = false;
+            if (!isSolidColor)
+            {
+                b.MakeTransparent();
+            }
             ActualSaving(b, nameOfFile);
         }
 
@@ -62,6 +67,7 @@ namespace Library
             long t = random.Next();
             string p = t.ToString();
             return "unique_" + p;
+            
         }
     }
 }

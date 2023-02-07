@@ -44,6 +44,7 @@
             this.PenWidth = new System.Windows.Forms.NumericUpDown();
             this.ShapeBox = new System.Windows.Forms.ListBox();
             this.FullColor = new System.Windows.Forms.ColorDialog();
+            this.PictureFolder = new System.Windows.Forms.FolderBrowserDialog();
             ((System.ComponentModel.ISupportInitialize)(this.Canvas)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CanvasWidth)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CanvasHeight)).BeginInit();
@@ -247,6 +248,11 @@
             // 
             this.FullColor.FullOpen = true;
             // 
+            // PictureFolder
+            // 
+            this.PictureFolder.Description = "Select a folder with pictures";
+            this.PictureFolder.SelectedPath = "C:\\Users\\Universiteit Utrecht\\Desktop\\FoxBoy\\edited";
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -287,5 +293,6 @@
         private ListBox ShapeBox;
         private ColorDialog FullColor;
         private NumericUpDown PenWidth;
+        private FolderBrowserDialog PictureFolder;
     }
 }

@@ -21,6 +21,7 @@ namespace PictureCreation
                 Shape s = (Shape)i;
                 theShapes.Add(s.ToString(), s);
             }
+            pen = Pens.Black;
         }
 
         public enum Shape
@@ -39,10 +40,9 @@ namespace PictureCreation
         }
         public void Draww(PaintEventArgs e)
         {
-            Debug.WriteLine("canvas Beign drawn");
             Graphics screen = e.Graphics;
             screen.Clear(bgColor);
-            
+
             Rectangle DrawRect = e.ClipRectangle;
             FillMode fm = FillMode.Winding;
             float w = (float)DrawRect.Width;
@@ -57,12 +57,15 @@ namespace PictureCreation
                     if (brush != null)
                     {
                         screen.FillPath(brush, path);
+                        Debug.WriteLine("canvas Beign drawn");
+
                     }
                     if (ShowPen)
                     {
                         if (pen != null)
                         {
                             screen.DrawPath(pen, path);
+
                         }
                     }
                     Debug.WriteLine("canvas succesfull drawn");
@@ -71,6 +74,8 @@ namespace PictureCreation
                     if (brush != null)
                     {
                         screen.FillEllipse(brush, DrawRect);
+                        Debug.WriteLine("canvas Beign drawn");
+
                     }
                     if (ShowPen)
                     {
@@ -81,10 +86,8 @@ namespace PictureCreation
                     }
                     break;
                 case Shape.Square:
-                    if (brush != null)
-                    {
-                        screen.FillRectangle(brush, DrawRect);
-                    }
+                    screen.FillRectangle(brush, DrawRect);
+                    Debug.WriteLine("canvas Beign drawn");
                     if (ShowPen)
                     {
                         if (pen != null)
