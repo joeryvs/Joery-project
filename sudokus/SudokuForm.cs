@@ -7,6 +7,8 @@ namespace sudokus
         {
             InitializeComponent();
             game = new SudokuGame();
+            game.Init();
+            game.PrintGrid();
         }
 
         private void sudokuInstant_Paint(object sender, PaintEventArgs e)

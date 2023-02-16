@@ -2,7 +2,7 @@
 {
     class SudokuGame
     {
-        Numbers[,] numbers;
+        private readonly Numbers[,] numbers;
 
         public bool IsSolved { get; protected set; }
         public int Width => numbers.GetLength(0);
@@ -12,10 +12,17 @@
         {
             numbers = new Numbers[9, 9];
             IsSolved = false;
+            this.Reset();
         }
         public void Init()
         {
             IsSolved = false;
+            Random r = new();
+            var nums = NumbersExtensions.GetValidNums();
+            for (int i = 0; i < 20; i++)
+            {
+                numbers[r.Next(Width), r.Next(Height)] = nums[r.Next(nums.Length)];
+            }
         }
         public void Solve()
         {
@@ -60,6 +67,7 @@
                             {
                                 yield return p.Current;
                             }
+                            yield return p.Current;
                             if (!IsSolved)
                             {
                                 numbers[row, columb] = Numbers.Zero;
@@ -76,17 +84,31 @@
         {
             screen.FillRectangle(Brushes.White, Size);
             screen.DrawRectangle(Pens.Black, Size);
-            Pen pen = Pens.Black;
+            Pen pen = new Pen(Color.Black, 3f);
+            pen.Alignment = System.Drawing.Drawing2D.PenAlignment.Center;
+            Font f = SystemFonts.DialogFont;
+            for (int row = 0; row < Width; row++)
+            {
+                for (int col = 0; col < Height; col++)
+                {
+                    var q = numbers[row, col];
+                    float w = Size.Width / 9;
+                    float h = Size.Height / 9;
+                    float x = Size.Left + w * row;
+                    float y = Size.Top + h * col;
+                    RectangleF loc = new(x, y, w, h);
+                    //screen.DrawString(q.GetNumString(), f, Brushes.Black, loc);
+                    //Image m = q.GetImage();
+                    //screen.DrawImage(m, loc, new Rectangle(Point.Empty, m.Size), GraphicsUnit.Display);
+                    screen.FillRectangle(q.GetBrush(), loc);   
+                }
+            }
             for (int i = 0; i < 9; i++)
             {
-                Point p1, p2;
-                p1 = new Point(Size.Left + Size.Width * i / 9, Size.Top);
-                p2 = new Point(Size.Left + Size.Width * i / 9, Size.Bottom);
-                screen.DrawLine(pen, p1, p2);
                 int xcor = Size.Left + Size.Width * i / 9;
+                screen.DrawLine(pen, xcor, Size.Top, xcor, Size.Bottom);
                 int ycor = Size.Top + Size.Height * i / 9;
-                screen.DrawLine(pen, xcor,  Size.Top, xcor, Size.Bottom);
-                screen.DrawLine(pen, Size.Left,  ycor, Size.Right, ycor);
+                screen.DrawLine(pen, Size.Left, ycor, Size.Right, ycor);
             }
         }
         public void PrintGrid()
@@ -94,9 +116,29 @@
             System.Diagnostics.Debug.WriteLine(ToString());
         }
 
-        public override string? ToString()
+        public override string ToString()
         {
-            return base.ToString();
+            string output = string.Empty;
+            
+            for (int row = 0; row < Width; row++)
+            {
+                output += '[';
+                for (int col = 0; col < Height; col++)
+                {
+                    var q = numbers[row, col];
+                    output += ((int)q).ToString().PadLeft(4);
+                    output += ',';
+                }
+                output += "]\n";
+            }
+            return output;
+        }
+        public void Reset()
+        {
+            for (int i = 0; i < 81; i++)
+            {
+                numbers[i / 9, i % 9] = Numbers.Zero;
+            }
         }
     }
 }
