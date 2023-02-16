@@ -1,6 +1,6 @@
 ﻿namespace PictureCreation
 {
-    partial class MainForm
+    partial class SpriteSheetsCreation
     {
         /// <summary>
         ///  Required designer variable.

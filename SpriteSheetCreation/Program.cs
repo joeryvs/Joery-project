@@ -11,7 +11,7 @@ namespace PictureCreation
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            var o = new MainForm();
+            var o = new SpriteSheetsCreation();
             Application.Run(o);
             return;
 

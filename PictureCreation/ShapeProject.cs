@@ -2,7 +2,7 @@ using Library;
 using System.Diagnostics;
 namespace PictureCreation
 {
-    public partial class MainForm : Form
+    public partial class ShapeProject : Form
     {
         MainFormHelpers helper;
         Random random = new Random();
@@ -10,7 +10,7 @@ namespace PictureCreation
         List<string> puns = new();
 
 
-        public MainForm()
+        public ShapeProject()
         {
             InitializeComponent();
             Brush drawingBrush = Brushes.Transparent;

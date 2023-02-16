@@ -1,6 +1,6 @@
 ﻿namespace PictureCreation
 {
-    partial class MainForm
+    partial class ShapeProject
     {
         /// <summary>
         ///  Required designer variable.

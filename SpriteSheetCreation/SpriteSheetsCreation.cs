@@ -4,7 +4,7 @@ using Library;
 
 namespace PictureCreation
 {
-    public partial class MainForm : Form
+    public partial class SpriteSheetsCreation : Form
     {
 
         Random random = new Random();
@@ -17,7 +17,7 @@ namespace PictureCreation
         public Brush DrawingBrush { get => drawingBrush; set => drawingBrush = value; }
         public Bitmap CoolSpriteSheet { get => coolSpriteSheet; set => coolSpriteSheet = value; }
 
-        public MainForm()
+        public SpriteSheetsCreation()
         {
             InitializeComponent();
 
