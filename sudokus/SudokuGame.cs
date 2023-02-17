@@ -24,7 +24,7 @@
                 numbers[r.Next(Width), r.Next(Height)] = nums[r.Next(nums.Length)];
             }
         }
-        private bool isMovePossible(int first, int second, Numbers num)
+        private bool IsMovePossible(int first, int second, Numbers num)
         {
             for (int i = 0; i < Width; i++)
             {
@@ -64,7 +64,7 @@
                         var y = NumbersExtensions.GetValidNums();
                         foreach (Numbers num in y)
                         {
-                            if (isMovePossible(row, columb, num))
+                            if (IsMovePossible(row, columb, num))
                             {
 
                                 numbers[row, columb] = num;
@@ -93,7 +93,7 @@
                         var y = NumbersExtensions.GetValidNums();
                         foreach (Numbers num in y)
                         {
-                            if (isMovePossible(row, columb, num))
+                            if (IsMovePossible(row, columb, num))
                             {
                                 numbers[row, columb] = num;
                                 yield return (this);
@@ -122,7 +122,7 @@
         {
             screen.FillRectangle(Brushes.White, Size);
             screen.DrawRectangle(Pens.Black, Size);
-            Pen pen = new Pen(Color.Black, 3f);
+            Pen pen = new Pen(Color.Red, 2f);
             pen.Alignment = System.Drawing.Drawing2D.PenAlignment.Center;
             Font f = SystemFonts.DialogFont;
             for (int row = 0; row < Width; row++)
@@ -130,22 +130,43 @@
                 for (int col = 0; col < Height; col++)
                 {
                     var q = numbers[row, col];
-                    float w = Size.Width / 9;
-                    float h = Size.Height / 9;
+                    float w = Size.Width / (float)9;
+                    float h = Size.Height / (float)9;
                     float x = Size.Left + w * row;
                     float y = Size.Top + h * col;
                     RectangleF loc = new(x, y, w, h);
                     screen.DrawString(q.GetNumString(), f, Brushes.Black, loc);
-                    //Image m = q.GetImage();
-                    //screen.DrawImage(m, loc, new Rectangle(Point.Empty, m.Size), GraphicsUnit.Display);
-                    screen.FillRectangle(q.GetBrush(), loc);
+                    Image m = q.GetImage();
+                    System.Diagnostics.Debug.WriteLineIf(m == null, nameof(m) + "is null");
+                    if (m != null)
+                    {
+                        //screen.DrawImageUnscaledAndClipped(m, new Rectangle((int)x, (int)y, (int)w, (int)h));
+                        if (q != Numbers.Zero)
+                        {
+                            screen.DrawImage(m, loc);
+                        }
+                    }
+                    else
+                    {
+                        System.Diagnostics.Debug.WriteLine("JJJJJJJJJ");
+
+                    }
+                    //screen.FillRectangle(q.GetBrush(), loc);
                 }
             }
-            for (int i = 0; i < 9; i++)
+            for (int i = 1; i < 9; i++)
             {
                 int xcor = Size.Left + Size.Width * i / 9;
                 screen.DrawLine(pen, xcor, Size.Top, xcor, Size.Bottom);
                 int ycor = Size.Top + Size.Height * i / 9;
+                screen.DrawLine(pen, Size.Left, ycor, Size.Right, ycor);
+            }
+            pen.Width *= 2;
+            for (int i = 0; i < 4; i++)
+            {
+                int xcor = Size.Left + Size.Width * i / 3;
+                screen.DrawLine(pen, xcor, Size.Top, xcor, Size.Bottom);
+                int ycor = Size.Top + Size.Height * i / 3;
                 screen.DrawLine(pen, Size.Left, ycor, Size.Right, ycor);
             }
         }

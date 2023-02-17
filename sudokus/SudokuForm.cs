@@ -7,8 +7,9 @@ namespace sudokus
 {
     public partial class SudokuForm : Form
     {
-        SudokuGame game;
-        public static ResourceManager resourceManage { get; private set; }
+        readonly SudokuGame game;
+        public static ResourceManager ResourceManage { get; private set; }
+        public static ImageList.ImageCollection Images { get; private set; }
         public SudokuForm()
         {
             InitializeComponent();
@@ -16,16 +17,21 @@ namespace sudokus
             game.Init();
             game.PrintGrid();
             //ResourceManager rm = ResourceManager.CreateFileBasedResourceManager("Strings", "Resources", null);
-            var rm = ResourceManager.CreateFileBasedResourceManager("Resources", "Resources", null);
-            resourceManage = rm;
-            
+            ResourceManage = ResourceManager.CreateFileBasedResourceManager("Resources", "Resources", null);
+            Images = NumberImages.Images;
+            foreach (var item in NumberImages.Images.Keys)
+            {
+                System.Diagnostics.Debug.WriteLine(item);
+            }
         }
 
-        private void sudokuInstant_Paint(object sender, PaintEventArgs e)
+        private void SudokuInstant_Paint(object sender, PaintEventArgs e)
         {
-            var screeen = e.Graphics;
-            screeen.FillEllipse(Brushes.Aqua,e.ClipRectangle);
-            game.DrawGrid(screeen, e.ClipRectangle);
+            Graphics screeen = e.Graphics;
+            screeen.FillEllipse(Brushes.Aqua, e.ClipRectangle);
+            Rectangle small = e.ClipRectangle;
+            small.Inflate(new Size(-10,-10));
+            game.DrawGrid(screeen, small);
         }
         public static Bitmap GetImageByName(string imageName)
         {

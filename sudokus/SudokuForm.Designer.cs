@@ -44,7 +44,7 @@
             this.sudokuInstant.Size = new System.Drawing.Size(270, 270);
             this.sudokuInstant.TabIndex = 0;
             this.sudokuInstant.TabStop = false;
-            this.sudokuInstant.Paint += new System.Windows.Forms.PaintEventHandler(this.sudokuInstant_Paint);
+            this.sudokuInstant.Paint += new System.Windows.Forms.PaintEventHandler(this.SudokuInstant_Paint);
             // 
             // SudokuSlow
             // 
@@ -53,7 +53,7 @@
             this.SudokuSlow.Size = new System.Drawing.Size(270, 270);
             this.SudokuSlow.TabIndex = 0;
             this.SudokuSlow.TabStop = false;
-            this.SudokuSlow.Paint += new System.Windows.Forms.PaintEventHandler(this.sudokuInstant_Paint);
+            this.SudokuSlow.Paint += new System.Windows.Forms.PaintEventHandler(this.SudokuInstant_Paint);
             // 
             // NumberImages
             // 
@@ -90,6 +90,6 @@
 
         private PictureBox sudokuInstant;
         private PictureBox SudokuSlow;
-        internal ImageList NumberImages;
+        public ImageList NumberImages;
     }
 }

@@ -9,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="j3ag2a4h.kma~" />
+  </ItemGroup>
+
+  <ItemGroup>
     <EmbeddedResource Update="SudokuForm.resx">
       <Generator></Generator>
     </EmbeddedResource>

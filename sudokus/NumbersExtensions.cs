@@ -17,6 +17,7 @@
                 Numbers.Seven => "7",
                 Numbers.Eight => "8",
                 Numbers.Nine => "9",
+                _ => throw new NotImplementedException(),
             };
         }
 
@@ -40,9 +41,7 @@
                 Numbers.Nine => "Number_9.png",
                 _ => "Number_0.png",
             };
-            //object temp = sudokus.SudokuForm.resourceManage.GetObject(fileNaam);
-            //Image t = (Image)temp;
-            var t = sudokus.SudokuForm.GetImageByName(fileNaam);
+            Image t = sudokus.SudokuForm.Images[fileNaam];
             _images.Add(num, t);
             return t;
         }
