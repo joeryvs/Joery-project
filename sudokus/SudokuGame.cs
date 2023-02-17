@@ -19,9 +19,52 @@
             IsSolved = false;
             Random r = new();
             var nums = NumbersExtensions.GetValidNums();
-            for (int i = 0; i < 20; i++)
+            if (true)
             {
-                numbers[r.Next(Width), r.Next(Height)] = nums[r.Next(nums.Length)];
+                List<(int, int, Numbers)> h = new()
+                {
+                    (0, 0, Numbers.One),
+                    (0, 0, Numbers.One),
+                    (0, 8, Numbers.Six),
+                    (1, 4, Numbers.Two),
+                    (1, 2, Numbers.Six),
+                    (1, 6, Numbers.Seven),
+                    (2, 0, Numbers.Seven),
+                    (2, 1, Numbers.Eight),
+                    (2, 2, Numbers.Nine),
+                    (2, 3, Numbers.Four),
+                    (2, 4, Numbers.Five),
+                    (2, 6, Numbers.One),
+                    (2, 8, Numbers.Three),
+                    (3, 3, Numbers.Eight),
+                    (3, 5, Numbers.Seven),
+                    (3, 8, Numbers.Four),
+                    (4, 4, Numbers.Three),
+                    (5, 2, Numbers.Nine),
+                    (5, 5, Numbers.Four),
+                    (5, 6, Numbers.Two),
+                    (5, 8, Numbers.One),
+                    (6, 0, Numbers.Three),
+                    (6, 1, Numbers.One),
+                    (6, 2, Numbers.Two),
+                    (6, 3, Numbers.Nine),
+                    (6, 4, Numbers.Seven),
+                    (6, 7, Numbers.Four),
+                    (7, 1, Numbers.Four),
+                    (7, 4, Numbers.One),
+                    (7, 5, Numbers.Two),
+                    (7, 7, Numbers.Seven),
+                    (7, 8, Numbers.Eight),
+                    (8, 0, Numbers.Nine),
+                    (8, 2, Numbers.Eight),
+                };
+                foreach ((int, int, Numbers) item in h)
+                {
+                    int first, second;
+                    Numbers val;
+                    (first, second, val) = item;
+                    numbers[first, second] = val;
+                }
             }
         }
         private bool IsMovePossible(int first, int second, Numbers num)
