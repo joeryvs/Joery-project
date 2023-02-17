@@ -18,6 +18,7 @@ namespace sudokus
             //ResourceManager rm = ResourceManager.CreateFileBasedResourceManager("Strings", "Resources", null);
             var rm = ResourceManager.CreateFileBasedResourceManager("Resources", "Resources", null);
             resourceManage = rm;
+            
         }
 
         private void sudokuInstant_Paint(object sender, PaintEventArgs e)
@@ -25,6 +26,14 @@ namespace sudokus
             var screeen = e.Graphics;
             screeen.FillEllipse(Brushes.Aqua,e.ClipRectangle);
             game.DrawGrid(screeen, e.ClipRectangle);
+        }
+        public static Bitmap GetImageByName(string imageName)
+        {
+            System.Reflection.Assembly asm = System.Reflection.Assembly.GetExecutingAssembly();
+            string resourceName = asm.GetName().Name + ".Properties.Resources";
+            var rm = new System.Resources.ResourceManager(resourceName, asm);
+            return (Bitmap)rm.GetObject(imageName);
+
         }
     }
 }

@@ -40,8 +40,9 @@
                 Numbers.Nine => "Number_9.png",
                 _ => "Number_0.png",
             };
-            object temp = sudokus.SudokuForm.resourceManage.GetObject(fileNaam);
-            Image t = (Image)temp;
+            //object temp = sudokus.SudokuForm.resourceManage.GetObject(fileNaam);
+            //Image t = (Image)temp;
+            var t = sudokus.SudokuForm.GetImageByName(fileNaam);
             _images.Add(num, t);
             return t;
         }
