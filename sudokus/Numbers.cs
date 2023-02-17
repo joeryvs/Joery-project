@@ -17,6 +17,7 @@
 
     public static class NumbersExtensions
     {
+        private static Dictionary<Numbers,Image> _images = new Dictionary<Numbers,Image>();
         public static string GetNumString(this Numbers num)
         {
             return num switch
@@ -36,7 +37,11 @@
 
         public static Image GetImage(this Numbers num)
         {
-            return num switch
+            if (_images.ContainsKey(num))
+            {
+                return _images[num];
+            }
+            Image temp = num switch
             {
                 Numbers.Zero => throw new NotImplementedException(),
                 Numbers.One => throw new NotImplementedException(),
@@ -50,6 +55,8 @@
                 Numbers.Nine => throw new NotImplementedException(),
                 _ => throw new NotImplementedException(),
             };
+            _images.Add(num,temp);
+            return temp;
         }
 
         public static Color GetColor(this Numbers num)
