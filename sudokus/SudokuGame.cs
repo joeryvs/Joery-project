@@ -24,6 +24,35 @@
                 numbers[r.Next(Width), r.Next(Height)] = nums[r.Next(nums.Length)];
             }
         }
+        private bool isMovePossible(int first, int second, Numbers num)
+        {
+            for (int i = 0; i < Width; i++)
+            {
+                if (numbers[first, i] == num)
+                {
+                    return false;
+                }
+            }
+            for (int i = 0; i < Height; i++)
+            {
+                if (numbers[i, second] == num)
+                {
+                    return false;
+                }
+            }
+            int x, y;
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    x = first / 3 + i;
+                    y = second / 3 + j;
+                    if (numbers[x, y] == num)
+                        return false;
+                }
+            }
+            return true;
+        }
         public void Solve()
         {
             for (int row = 0; row < Width; row++)
@@ -35,11 +64,16 @@
                         var y = NumbersExtensions.GetValidNums();
                         foreach (Numbers num in y)
                         {
-                            numbers[row, columb] = num;
-                            Solve();
-                            if (!IsSolved)
+                            if (isMovePossible(row, columb, num))
                             {
-                                numbers[row, columb] = Numbers.Zero;
+
+                                numbers[row, columb] = num;
+                                var callback = () => { Solve(); };
+                                callback();
+                                if (!IsSolved)
+                                {
+                                    numbers[row, columb] = Numbers.Zero;
+                                }
                             }
                         }
                         return;
@@ -59,18 +93,22 @@
                         var y = NumbersExtensions.GetValidNums();
                         foreach (Numbers num in y)
                         {
-                            numbers[row, columb] = num;
-                            yield return (this);
-                            IEnumerator<SudokuGame> p = IterSolve();
-                            yield return p.Current;
-                            while (p.MoveNext())
+                            if (isMovePossible(row, columb, num))
                             {
+                                numbers[row, columb] = num;
+                                yield return (this);
+                                IEnumerator<SudokuGame> p = IterSolve();
                                 yield return p.Current;
-                            }
-                            yield return p.Current;
-                            if (!IsSolved)
-                            {
-                                numbers[row, columb] = Numbers.Zero;
+                                while (p.MoveNext())
+                                {
+                                    yield return p.Current;
+                                }
+                                yield return p.Current;
+
+                                if (!IsSolved)
+                                {
+                                    numbers[row, columb] = Numbers.Zero;
+                                }
                             }
                         }
                         yield break;
@@ -97,10 +135,10 @@
                     float x = Size.Left + w * row;
                     float y = Size.Top + h * col;
                     RectangleF loc = new(x, y, w, h);
-                    //screen.DrawString(q.GetNumString(), f, Brushes.Black, loc);
+                    screen.DrawString(q.GetNumString(), f, Brushes.Black, loc);
                     //Image m = q.GetImage();
                     //screen.DrawImage(m, loc, new Rectangle(Point.Empty, m.Size), GraphicsUnit.Display);
-                    screen.FillRectangle(q.GetBrush(), loc);   
+                    screen.FillRectangle(q.GetBrush(), loc);
                 }
             }
             for (int i = 0; i < 9; i++)
@@ -119,7 +157,7 @@
         public override string ToString()
         {
             string output = string.Empty;
-            
+
             for (int row = 0; row < Width; row++)
             {
                 output += '[';
