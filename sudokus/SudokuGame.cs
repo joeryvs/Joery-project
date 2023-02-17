@@ -24,7 +24,6 @@
                 List<(int, int, Numbers)> h = new()
                 {
                     (0, 0, Numbers.One),
-                    (0, 0, Numbers.One),
                     (0, 8, Numbers.Six),
                     (1, 4, Numbers.Two),
                     (1, 2, Numbers.Six),
@@ -40,7 +39,7 @@
                     (3, 5, Numbers.Seven),
                     (3, 8, Numbers.Four),
                     (4, 4, Numbers.Three),
-                    (5, 2, Numbers.Nine),
+                    (5, 1, Numbers.Nine),
                     (5, 5, Numbers.Four),
                     (5, 6, Numbers.Two),
                     (5, 8, Numbers.One),
@@ -58,6 +57,7 @@
                     (8, 0, Numbers.Nine),
                     (8, 2, Numbers.Eight),
                 };
+                //h.Clear();
                 foreach ((int, int, Numbers) item in h)
                 {
                     int first, second;
@@ -70,26 +70,18 @@
         private bool IsMovePossible(int first, int second, Numbers num)
         {
             for (int i = 0; i < Width; i++)
-            {
                 if (numbers[first, i] == num)
-                {
                     return false;
-                }
-            }
             for (int i = 0; i < Height; i++)
-            {
                 if (numbers[i, second] == num)
-                {
                     return false;
-                }
-            }
             int x, y;
             for (int i = 0; i < 3; i++)
             {
                 for (int j = 0; j < 3; j++)
                 {
-                    x = first / 3 + i;
-                    y = second / 3 + j;
+                    x = (first / 3) * 3 + i;
+                    y = (second / 3) * 3 + j;
                     if (numbers[x, y] == num)
                         return false;
                 }
@@ -98,10 +90,9 @@
         }
         public void Solve()
         {
+            System.Diagnostics.Debug.WriteLine("Solve is happening");
             for (int row = 0; row < Width; row++)
-            {
                 for (int columb = 0; columb < Height; columb++)
-                {
                     if (numbers[row, columb] == Numbers.Zero)
                     {
                         var y = NumbersExtensions.GetValidNums();
@@ -109,58 +100,122 @@
                         {
                             if (IsMovePossible(row, columb, num))
                             {
-
                                 numbers[row, columb] = num;
-                                var callback = () => { Solve(); };
-                                callback();
-                                if (!IsSolved)
-                                {
-                                    numbers[row, columb] = Numbers.Zero;
-                                }
+                                Solve(); // recursion
+                                if (IsSolved)
+                                    return;
+                                numbers[row, columb] = Numbers.Zero; // undo our action
                             }
                         }
                         return;
                     }
-                }
-            }
             IsSolved = true;
+            return;
         }
         public System.Collections.Generic.IEnumerator<SudokuGame> IterSolve()
         {
-            for (int row = 0; row < Width; row++)
-            {
-                for (int columb = 0; columb < Height; columb++)
-                {
+            for (int columb = 0; columb < Height; columb++)
+                for (int row = 0; row < Width; row++)
                     if (numbers[row, columb] == Numbers.Zero)
                     {
-                        var y = NumbersExtensions.GetValidNums();
+                        Numbers[] y = NumbersExtensions.GetValidNums();
                         foreach (Numbers num in y)
                         {
                             if (IsMovePossible(row, columb, num))
                             {
                                 numbers[row, columb] = num;
                                 yield return (this);
-                                IEnumerator<SudokuGame> p = IterSolve();
-                                yield return p.Current;
+                                IEnumerator<SudokuGame> p = IterSolve(); // recursion
                                 while (p.MoveNext())
                                 {
                                     yield return p.Current;
                                 }
-                                yield return p.Current;
-
-                                if (!IsSolved)
-                                {
-                                    numbers[row, columb] = Numbers.Zero;
-                                }
+                                p.Dispose();
+                                if (IsSolved)
+                                    yield break;
+                                numbers[row, columb] = Numbers.Zero;
                             }
                         }
                         yield break;
                     }
-                }
-            }
             IsSolved = true;
             yield break;
         }
+
+        public System.Collections.Generic.IEnumerator<int> IterSolveNumber()
+        {
+            for (int columb = 0; columb < Height; columb++)
+                for (int row = 0; row < Width; row++)
+                    if (numbers[row, columb] == Numbers.Zero)
+                    {
+                        Numbers[] y = NumbersExtensions.GetValidNums();
+                        foreach (Numbers num in y)
+                        {
+                            if (IsMovePossible(row, columb, num))
+                            {
+                                numbers[row, columb] = num;
+                                yield return (0);
+                                IEnumerator<int> p = IterSolveNumber(); // recursion
+                                for (int count = 1; p.MoveNext() ; count++)
+                                {
+                                    yield return count;
+                                }
+                                p.Dispose();
+                                if (IsSolved)
+                                    yield break;
+                                numbers[row, columb] = Numbers.Zero;
+                            }
+                        }
+                        yield break;
+                    }
+            IsSolved = true;
+            yield break;
+        }
+        /// <summary>
+        /// No recursion
+        /// </summary>
+        public void StackSolve() // don't use
+        {
+            var undoFunctions = new Stack<Action>();
+            System.Diagnostics.Debug.WriteLine("StackSolve is happening");
+            for (int row = 0; row < Width; row++)
+                for (int columb = 0; columb < Height; columb++)
+                    if (numbers[row, columb] == Numbers.Zero)
+                    {
+                        var y = NumbersExtensions.GetValidNums();
+                        foreach (Numbers num in y)
+                        {
+                            if (IsMovePossible(row, columb, num))
+                            {
+                                int first = row;
+                                int second = columb;
+                                numbers[row, columb] = num;
+                                void undo()
+                                {
+                                    System.Diagnostics.Debug.WriteLine($"{nameof(first)} = { first} , {nameof(second)} = {second}");
+                                    if (IsSolved)
+                                        return;
+                                    numbers[first, second] = Numbers.Zero;
+                                    row = first;
+                                    columb = second;
+                                    //throw new Exception("My Watch");
+                                }
+                                undoFunctions.Push(undo);
+                                break;
+                                //stack.Push(inner);
+                            }
+                            if (IsSolved)
+                                return;
+                        }
+                        var f = undoFunctions.Pop();
+                        f.Invoke();
+                        continue;
+                        return;
+                    }
+            IsSolved = true;
+            return;
+        }
+
         public void DrawGrid(Graphics screen, Rectangle Size)
         {
             screen.FillRectangle(Brushes.White, Size);
@@ -172,7 +227,7 @@
             {
                 for (int col = 0; col < Height; col++)
                 {
-                    var q = numbers[row, col];
+                    var q = numbers[col, row];
                     float w = Size.Width / (float)9;
                     float h = Size.Height / (float)9;
                     float x = Size.Left + w * row;
@@ -181,38 +236,31 @@
                     screen.DrawString(q.GetNumString(), f, Brushes.Black, loc);
                     Image m = q.GetImage();
                     System.Diagnostics.Debug.WriteLineIf(m == null, nameof(m) + "is null");
-                    if (m != null)
+                    if (m != null && q != Numbers.Zero)
                     {
-                        //screen.DrawImageUnscaledAndClipped(m, new Rectangle((int)x, (int)y, (int)w, (int)h));
-                        if (q != Numbers.Zero)
-                        {
-                            screen.DrawImage(m, loc);
-                        }
+                        screen.DrawImage(m, loc);
                     }
-                    else
-                    {
-                        System.Diagnostics.Debug.WriteLine("JJJJJJJJJ");
-
-                    }
-                    //screen.FillRectangle(q.GetBrush(), loc);
                 }
             }
             for (int i = 1; i < 9; i++)
             {
-                int xcor = Size.Left + Size.Width * i / 9;
-                screen.DrawLine(pen, xcor, Size.Top, xcor, Size.Bottom);
-                int ycor = Size.Top + Size.Height * i / 9;
-                screen.DrawLine(pen, Size.Left, ycor, Size.Right, ycor);
+                DrawLines(screen, Size, pen, i, 9);
             }
             pen.Width *= 2;
             for (int i = 0; i < 4; i++)
             {
-                int xcor = Size.Left + Size.Width * i / 3;
-                screen.DrawLine(pen, xcor, Size.Top, xcor, Size.Bottom);
-                int ycor = Size.Top + Size.Height * i / 3;
-                screen.DrawLine(pen, Size.Left, ycor, Size.Right, ycor);
+                DrawLines(screen, Size, pen, i, 3);
             }
         }
+
+        private static void DrawLines(Graphics screen, Rectangle Size, Pen pen, int i, int Divisions)
+        {
+            int xcor = Size.Left + Size.Width * i / Divisions;
+            screen.DrawLine(pen, xcor, Size.Top, xcor, Size.Bottom);
+            int ycor = Size.Top + Size.Height * i / Divisions;
+            screen.DrawLine(pen, Size.Left, ycor, Size.Right, ycor);
+        }
+
         public void PrintGrid()
         {
             System.Diagnostics.Debug.WriteLine(ToString());

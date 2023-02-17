@@ -9,6 +9,8 @@ namespace sudokus
     {
         readonly SudokuGame game;
         public static ResourceManager ResourceManage { get; private set; }
+
+        IEnumerator<SudokuGame> enumerator;
         public static ImageList.ImageCollection Images { get; private set; }
         public SudokuForm()
         {
@@ -33,13 +35,41 @@ namespace sudokus
             small.Inflate(new Size(-10,-10));
             game.DrawGrid(screeen, small);
         }
-        public static Bitmap GetImageByName(string imageName)
+        private void instaSolveButton_Click(object sender, EventArgs e)
         {
-            System.Reflection.Assembly asm = System.Reflection.Assembly.GetExecutingAssembly();
-            string resourceName = asm.GetName().Name + ".Properties.Resources";
-            var rm = new System.Resources.ResourceManager(resourceName, asm);
-            return (Bitmap)rm.GetObject(imageName);
+            game.Solve();
+            //game.StackSolve();
+            sudokuInstant.Invalidate();
+        }
 
+        private void IterSolve(object sender, EventArgs e)
+        {
+            IEnumerator<SudokuGame> q = game.IterSolve();
+            enumerator = q;
+            SolvingTimer.Start();
+        }
+
+        private void SolvingTimer_Tick(object sender, EventArgs e)
+        {
+            if (enumerator != null)
+            {
+                bool result = enumerator.MoveNext();
+                sudokuInstant.Invalidate();
+                if (!result)
+                {
+                    System.Diagnostics.Debug.WriteLine("timer stoppeds");
+                    var timer = (System.Windows.Forms.Timer)sender;
+                    timer.Stop();
+                }
+            }
+        }
+
+        private void ResetButton_Click(object sender, EventArgs e)
+        {
+            game.Reset();
+            game.Init();
+            this.sudokuInstant.Invalidate();
+            this.SudokuSlow.Invalidate();
         }
     }
 }
