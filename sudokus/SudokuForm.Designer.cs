@@ -28,8 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SudokuForm));
             this.sudokuInstant = new System.Windows.Forms.PictureBox();
             this.SudokuSlow = new System.Windows.Forms.PictureBox();
+            this.NumberImages = new System.Windows.Forms.ImageList(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.sudokuInstant)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.SudokuSlow)).BeginInit();
             this.SuspendLayout();
@@ -52,6 +55,22 @@
             this.SudokuSlow.TabStop = false;
             this.SudokuSlow.Paint += new System.Windows.Forms.PaintEventHandler(this.sudokuInstant_Paint);
             // 
+            // NumberImages
+            // 
+            this.NumberImages.ColorDepth = System.Windows.Forms.ColorDepth.Depth8Bit;
+            this.NumberImages.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("NumberImages.ImageStream")));
+            this.NumberImages.TransparentColor = System.Drawing.Color.Transparent;
+            this.NumberImages.Images.SetKeyName(0, "Number_0.png");
+            this.NumberImages.Images.SetKeyName(1, "Number_1.png");
+            this.NumberImages.Images.SetKeyName(2, "Number_2.png");
+            this.NumberImages.Images.SetKeyName(3, "Number_3.png");
+            this.NumberImages.Images.SetKeyName(4, "Number_4.png");
+            this.NumberImages.Images.SetKeyName(5, "Number_5.png");
+            this.NumberImages.Images.SetKeyName(6, "Number_6.png");
+            this.NumberImages.Images.SetKeyName(7, "Number_7.png");
+            this.NumberImages.Images.SetKeyName(8, "Number_8.png");
+            this.NumberImages.Images.SetKeyName(9, "Number_9.png");
+            // 
             // SudokuForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -71,5 +90,6 @@
 
         private PictureBox sudokuInstant;
         private PictureBox SudokuSlow;
+        internal ImageList NumberImages;
     }
 }
