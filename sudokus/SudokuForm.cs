@@ -45,6 +45,7 @@ namespace sudokus
 
         private void IterSolve(object sender, EventArgs e)
         {
+            //IEnumerator<SudokuGame> q = game.IterStackSolve();
             IEnumerator<SudokuGame> q = game.IterSolve();
             enumerator = q;
             SolvingTimer.Start();
