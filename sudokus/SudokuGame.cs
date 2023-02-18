@@ -58,13 +58,18 @@
                     (8, 2, Numbers.Eight),
                 };
                 //h.Clear();
-                foreach ((int, int, Numbers) item in h)
-                {
-                    int first, second;
-                    Numbers val;
-                    (first, second, val) = item;
-                    numbers[first, second] = val;
-                }
+                Setup(h);
+            }
+        }
+        private void Setup(List<(int,int ,sudokus.Numbers)> h)
+        {
+            foreach ((int, int, Numbers) item in h)
+            {
+                int first, second;
+                Numbers val;
+                (first, second, val) = item;
+                SetValue(first, second, val);
+                //numbers[first, second] = val;
             }
         }
         private bool IsMovePossible(int first, int second, Numbers num)
@@ -150,7 +155,7 @@
                 for (int row = 0; row < Width; row++)
                 {
                     if (!IsValueZero(row, columb))
-                    continue;
+                        continue;
                     Numbers[] y = NumbersExtensions.GetValidNums();
                     foreach (Numbers num in y)
                     {
@@ -192,7 +197,7 @@
             {
                 SetRowAndCol(index, vals.Length, Height, out int row, out int col);
                 if (!IsValueZero(row, col))
-                continue;
+                    continue;
                 Numbers num = vals[index % vals.Length];
                 if (IsMovePossible(row, col, num))
                 {
@@ -202,8 +207,7 @@
                 }
                 if (intStack.Count != 0 && num == vals[^1])
                 {
-                    //int temp = intStack.Pop();
-                    index = intStack.Pop();
+                    index = intStack.Pop(); // we revert the index to an lower value
                     SetRowAndCol(index, vals.Length, Height, out row, out col);
                     SetValue(row, col, Numbers.Zero);
                     continue;

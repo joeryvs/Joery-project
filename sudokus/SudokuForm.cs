@@ -25,6 +25,8 @@ namespace sudokus
             {
                 System.Diagnostics.Debug.WriteLine(item);
             }
+            int[] re = new int[9*9];
+            JsonOpt.PrintOut(re);
         }
 
         private void SudokuInstant_Paint(object sender, PaintEventArgs e)

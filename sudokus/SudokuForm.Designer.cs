@@ -37,8 +37,10 @@
             this.instaSolveButton = new System.Windows.Forms.Button();
             this.IterSolveButton = new System.Windows.Forms.Button();
             this.ResetButton = new System.Windows.Forms.Button();
+            this.FileSystemWatcher = new System.IO.FileSystemWatcher();
             ((System.ComponentModel.ISupportInitialize)(this.sudokuInstant)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.SudokuSlow)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.FileSystemWatcher)).BeginInit();
             this.SuspendLayout();
             // 
             // sudokuInstant
@@ -122,6 +124,11 @@
             this.ResetButton.UseVisualStyleBackColor = false;
             this.ResetButton.Click += new System.EventHandler(this.ResetButton_Click);
             // 
+            // FileSystemWatcher
+            // 
+            this.FileSystemWatcher.EnableRaisingEvents = true;
+            this.FileSystemWatcher.SynchronizingObject = this;
+            // 
             // SudokuForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -136,6 +143,7 @@
             this.Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)(this.sudokuInstant)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.SudokuSlow)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.FileSystemWatcher)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -149,5 +157,6 @@
         private Button instaSolveButton;
         private Button IterSolveButton;
         private Button ResetButton;
+        private FileSystemWatcher FileSystemWatcher;
     }
 }
