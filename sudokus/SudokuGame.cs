@@ -95,16 +95,17 @@
                 for (int columb = 0; columb < Height; columb++)
                     if (numbers[row, columb] == Numbers.Zero)
                     {
-                        var y = NumbersExtensions.GetValidNums();
-                        foreach (Numbers num in y)
+                        Numbers[] y = NumbersExtensions.GetValidNums();
+                        for (int i = 0; i < y.Length; i++)
                         {
+                            Numbers num = y[i];
                             if (IsMovePossible(row, columb, num))
                             {
-                                numbers[row, columb] = num;
+                                SetValue(row, columb, num);
                                 Solve(); // recursion
                                 if (IsSolved)
                                     return;
-                                numbers[row, columb] = Numbers.Zero; // undo our action
+                                SetValue(row, columb, Numbers.Zero); // undo our action
                             }
                         }
                         return;
@@ -123,7 +124,7 @@
                         {
                             if (IsMovePossible(row, columb, num))
                             {
-                                numbers[row, columb] = num;
+                                SetValue(row, columb, num);
                                 yield return (this);
                                 IEnumerator<SudokuGame> p = IterSolve(); // recursion
                                 while (p.MoveNext())
@@ -133,7 +134,7 @@
                                 p.Dispose();
                                 if (IsSolved)
                                     yield break;
-                                numbers[row, columb] = Numbers.Zero;
+                                SetValue(row, columb, Numbers.Zero);
                             }
                         }
                         yield break;
@@ -153,17 +154,17 @@
                         {
                             if (IsMovePossible(row, columb, num))
                             {
-                                numbers[row, columb] = num;
+                                SetValue(row, columb, num);
                                 yield return (0);
                                 IEnumerator<int> p = IterSolveNumber(); // recursion
-                                for (int count = 1; p.MoveNext() ; count++)
+                                for (int count = 1; p.MoveNext(); count++)
                                 {
                                     yield return count;
                                 }
                                 p.Dispose();
                                 if (IsSolved)
                                     yield break;
-                                numbers[row, columb] = Numbers.Zero;
+                                SetValue(row, columb, Numbers.Zero);
                             }
                         }
                         yield break;
@@ -189,7 +190,7 @@
                             {
                                 int first = row;
                                 int second = columb;
-                                numbers[row, columb] = num;
+                                SetValue(row, columb, num);
                                 void undo()
                                 {
                                     System.Diagnostics.Debug.WriteLine($"{nameof(first)} = { first} , {nameof(second)} = {second}");
@@ -216,6 +217,42 @@
             return;
         }
 
+        private void SetValue(int row, int columb, Numbers num)
+        {
+            numbers[row, columb] = num;
+        }
+
+        public void StackSolve2()
+        {
+            Stack<int> intStack = new Stack<int>();
+            Numbers[] vals = NumbersExtensions.GetValidNums();
+            for (int index = 0; index < Width * Height * vals.Length; index++)
+            {
+                SetRowAndCol(index, vals.Length, Height, out int row, out int col);
+                if (numbers[row, col] == Numbers.Zero)
+                {
+                    Numbers num = vals[index % vals.Length];
+                    if (IsMovePossible(row, col, num))
+                    {
+                        SetValue(row, col, num);
+                        intStack.Push(index);
+                        continue;
+                    }
+                    if (intStack.Count != 0 && num == Numbers.Nine)
+                    {
+                        int temp = intStack.Pop();
+                        index = temp;
+                        SetRowAndCol(index, vals.Length, Height, out row, out col);
+                        SetValue(row, col, Numbers.Zero);
+                    }
+                }
+            }
+        }
+        private static void SetRowAndCol(int index, int valslenght, int Height, out int row, out int col)
+        {
+            row = (index / valslenght) / Height;
+            col = (index / valslenght) % Height;
+        }
         public void DrawGrid(Graphics screen, Rectangle Size)
         {
             screen.FillRectangle(Brushes.White, Size);

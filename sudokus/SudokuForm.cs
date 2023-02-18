@@ -37,8 +37,9 @@ namespace sudokus
         }
         private void instaSolveButton_Click(object sender, EventArgs e)
         {
-            game.Solve();
+            //game.Solve();
             //game.StackSolve();
+            game.StackSolve2();
             sudokuInstant.Invalidate();
         }
 
