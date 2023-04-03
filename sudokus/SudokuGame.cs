@@ -3,13 +3,14 @@
     class SudokuGame
     {
         private readonly Numbers[,] numbers;
-
+        private readonly System.Func<Numbers,Image> get_image;
         public bool IsSolved { get; protected set; }
         public int Width => numbers.GetLength(0);
         public int Height => numbers.GetLength(1);
 
-        public SudokuGame()
+        public SudokuGame( Func<Numbers,Image> image_func)
         {
+            get_image = image_func;
             numbers = new Numbers[9, 9];
             IsSolved = false;
             this.Reset();
@@ -60,6 +61,11 @@
                 //h.Clear();
                 Setup(h);
             }
+        }
+        public void LoadFromFile(string filenaam)
+        {
+            var q = JsonOpt.translate(filenaam);
+            Setup(q);
         }
         private void Setup(List<(int,int ,sudokus.Numbers)> h)
         {
@@ -276,7 +282,7 @@
                     float y = Size.Top + h * col;
                     RectangleF loc = new(x, y, w, h);
                     screen.DrawString(q.GetNumString(), f, Brushes.Black, loc);
-                    Image m = q.GetImage();
+                    Image m = get_image(q);
                     System.Diagnostics.Debug.WriteLineIf(m == null, nameof(m) + "is null");
                     if (m != null && q != Numbers.Zero)
                     {

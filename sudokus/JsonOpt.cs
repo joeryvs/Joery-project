@@ -29,6 +29,16 @@ namespace sudokus
 
         public static List<(int, int, sudokus.Numbers)> translate(string filenaam)
         {
+            string[] lines = File.ReadAllLines(filenaam);
+            foreach (var line in lines)
+            {
+                string[] g = line.Split(',');
+                foreach (var lettre in g)
+                {
+                    var temp = lettre.Trim();
+                    int.TryParse(temp, out int result);
+                }
+            }
             int[] q = JsonSerializer.Deserialize<int[]>(filenaam, options);
             List<(int, int, Numbers)> answer = new();
             for (int i = 0; i < 81; i++)
