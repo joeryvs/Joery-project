@@ -17,14 +17,14 @@ namespace sudokus
             options = p;
         }
 
-        public static T[,] GetNumbers<T>(string filenaam) where T : Enum
+        public static IEnumerable<IEnumerable<T>> GetNumbers<T>(string filenaam) where T : Enum
         {
             if (!System.IO.File.Exists(filenaam))
             {
                 throw new System.IO.FileNotFoundException();
             }
-            T[,] e = JsonSerializer.Deserialize<T[,]>(filenaam);
-            return e;
+            var e = JsonSerializer.Deserialize<IEnumerable<IEnumerable<T>>>(filenaam);
+            return e is null ? throw new ArgumentNullException() : e;
         }
 
         public static List<(int, int, sudokus.Numbers)> translate(string filenaam)

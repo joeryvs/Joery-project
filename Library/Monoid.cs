@@ -1,6 +1,6 @@
 ﻿namespace Library
 {
-    public class Monoid<T>
+    public sealed class Monoid<T>
     {
         private T _value;
 
@@ -18,5 +18,8 @@
         {
             return new Monoid<Toutput>(func(this.GetValue));
         }
+        public static implicit operator T(Monoid<T> d) => d.GetValue;
+        public static explicit operator Monoid<T>(T item) => new(item);
+
     }
 }

@@ -3,7 +3,7 @@
     class SudokuGame
     {
         private readonly Numbers[,] numbers;
-        private readonly System.Func<Numbers,Image> get_image;
+        private readonly Func<Numbers, Image> get_image;
         public bool IsSolved { get; protected set; }
         public int Width => numbers.GetLength(0);
         public int Height => numbers.GetLength(1);
@@ -18,7 +18,7 @@
         public void Init()
         {
             IsSolved = false;
-            Random r = new();
+            Random r = Random.Shared;
             var nums = NumbersExtensions.GetValidNums();
             if (true)
             {
@@ -67,15 +67,11 @@
             var q = JsonOpt.translate(filenaam);
             Setup(q);
         }
-        private void Setup(List<(int,int ,sudokus.Numbers)> h)
+        private void Setup(IEnumerable<(int,int ,sudokus.Numbers)> h)
         {
-            foreach ((int, int, Numbers) item in h)
+            foreach ((int first, int second, Numbers val) in h)
             {
-                int first, second;
-                Numbers val;
-                (first, second, val) = item;
                 SetValue(first, second, val);
-                //numbers[first, second] = val;
             }
         }
         private bool IsMovePossible(int first, int second, Numbers num)
@@ -125,7 +121,7 @@
             IsSolved = true;
             return;
         }
-        public System.Collections.Generic.IEnumerator<SudokuGame> IterSolve()
+        public IEnumerator<SudokuGame> IterSolve()
         {
             for (int columb = 0; columb < Height; columb++)
                 for (int row = 0; row < Width; row++)
@@ -155,7 +151,7 @@
             yield break;
         }
 
-        public System.Collections.Generic.IEnumerator<int> IterSolveNumber()
+        public IEnumerator<int> IterSolveNumber()
         {
             for (int columb = 0; columb < Height; columb++)
                 for (int row = 0; row < Width; row++)

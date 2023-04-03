@@ -2,7 +2,6 @@
 {
     public static class NumbersExtensions
     {
-        private static Dictionary<Numbers, Image> _images = new Dictionary<Numbers, Image>();
         public static string GetNumString(this Numbers num)
         {
             return num switch
@@ -21,30 +20,6 @@
             };
         }
 
-        public static Image GetImage(this Numbers num)
-        {
-            if (_images.ContainsKey(num))
-            {
-                return _images[num];
-            }
-            string fileNaam = num switch
-            {
-                Numbers.Zero => "Number_0.png",
-                Numbers.One => "Number_1.png",
-                Numbers.Two => "Number_2.png",
-                Numbers.Three => "Number_3.png",
-                Numbers.Four => "Number_4.png",
-                Numbers.Five => "Number_5.png",
-                Numbers.Six => "Number_6.png",
-                Numbers.Seven => "Number_7.png",
-                Numbers.Eight => "Number_8.png",
-                Numbers.Nine => "Number_9.png",
-                _ => "Number_0.png",
-            };
-            Image t = sudokus.SudokuForm.Images[fileNaam];
-            _images.Add(num, t);
-            return t;
-        }
 
         public static Color GetColor(this Numbers num)
         {
@@ -69,7 +44,7 @@
             return new SolidBrush(num.GetColor());
         }
 
-        public static System.Collections.Generic.IEnumerator<Numbers> getValidNumbers()
+        public static IEnumerator<Numbers> GetValidNumbers()
         {
             yield return Numbers.One;
             yield return Numbers.Two;
@@ -93,7 +68,6 @@
             Numbers.Seven,
             Numbers.Eight,
             Numbers.Nine,
-
         };
         }
     }
