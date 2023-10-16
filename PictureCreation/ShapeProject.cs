@@ -104,7 +104,7 @@ namespace PictureCreation
         private void SaveFile(object sender, EventArgs e)
         {
             var savingobj = new CanvasSaving(OutputDirString.Text);
-            savingobj.ToSave(Funcs.randomstr(), Canvas);
+            savingobj.ToSave(Random.Shared.UniqueString(), Canvas);
             //Funcs.DirPath = OutputDirString.Text;
             //Funcs.ToSave(Funcs.randomstr(), Canvas);
         }
@@ -139,8 +139,6 @@ namespace PictureCreation
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            TextBox t = (TextBox)sender;
-            Funcs.DirPath = t.Text;
         }
 
         private void UpdatePicBox(object sender, EventArgs e)

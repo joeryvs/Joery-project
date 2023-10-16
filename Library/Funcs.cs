@@ -2,48 +2,9 @@
 
 namespace Library
 {
-    public static class Funcs
+    public class HexagonCreater
     {
-
-        static Random random = new Random();
-
-        private static string dirPath = "ZesHoekMap40_2";
-
-        public static string DirPath { get => dirPath; set => dirPath = value; }
-
-        public static void ToSave(string nameOfFile, PictureBox canv)
-        {
-            Bitmap b = new Bitmap(canv.Width, canv.Height);
-            b.MakeTransparent();
-            canv.DrawToBitmap(b, new Rectangle(Point.Empty, canv.Size));
-            bool isSolidColor = false;
-            if (!isSolidColor)
-            {
-                b.MakeTransparent();
-            }
-            ActualSaving(b, nameOfFile);
-        }
-
-        public static void ToSave(string nameOfFile, Graphics gr)
-        {
-            RectangleF t = gr.ClipBounds;
-            Bitmap b = new Bitmap((int)t.Width, (int)t.Height, gr);
-
-            b.MakeTransparent();
-            ActualSaving(b, nameOfFile);
-        }
-
-        public static void ActualSaving(Bitmap b, string fill, ImageFormat format)
-        {
-            string extens = format.ToString();
-            if (!Directory.Exists(DirPath)) Directory.CreateDirectory(DirPath);
-            string filename = Path.Combine(DirPath, fill + $".{extens}");
-            b.Save(filename, format);
-        }
-
-        public static void ActualSaving(Bitmap d, string p) => ActualSaving(d, p, ImageFormat.Png);
-
-        public static PointF[] CreateHexagon(float w, float h)
+        public PointF[] CreateHexagon(float w, float h)
         {
             const float angle = MathF.PI / 180 * 60;
             float cosinus = MathF.Cos(angle);
@@ -60,14 +21,15 @@ namespace Library
             points.Add(new PointF(centX, 0));
             return points.ToArray();
         }
-
-
-        public static string randomstr()
+    }
+    public static class RandomExtensions
+    {
+        public static string UniqueString(this Random r)
         {
-            long t = random.Next();
+            long t = r.Next();
             string p = t.ToString();
             return "unique_" + p;
-
         }
     }
+        
 }

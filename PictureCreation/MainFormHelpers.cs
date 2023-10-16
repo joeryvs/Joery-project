@@ -47,12 +47,13 @@ namespace PictureCreation
             FillMode fm = FillMode.Winding;
             float w = (float)DrawRect.Width;
             float h = (float)DrawRect.Height;
+            var hexagoncreater = new HexagonCreater();
             switch (shape)
             {
                 case Shape.Hexagon:
                     GraphicsPath path = new();
                     path.Reset();
-                    path.AddLines(Funcs.CreateHexagon(w, h));
+                    path.AddLines(hexagoncreater.CreateHexagon(w, h));
                     path.FillMode = fm;
                     if (brush != null)
                     {
@@ -115,7 +116,8 @@ namespace PictureCreation
 
             GraphicsPath path = new();
             path.Reset();
-            path.AddLines(Funcs.CreateHexagon(w, h));
+            var hexagonCreater = new HexagonCreater();
+            path.AddLines(hexagonCreater.CreateHexagon(w, h));
             path.FillMode = fm;
             if (brush != null)
             {

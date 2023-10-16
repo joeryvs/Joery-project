@@ -72,9 +72,11 @@ namespace PictureCreation
 
         private void SaveFile(object sender, EventArgs e)
         {
-            Funcs.DirPath = OutputDirString.Text;
+            var savingobj = new CanvasSaving(OutputDirString.Text);
+            //Funcs.DirPath = OutputDirString.Text;
             Bitmap temp = CoolSpriteSheet;
-            Funcs.ActualSaving(temp,OutputFileName.Text + '@' + puns.Count);
+            savingobj.ActualSaving(temp, OutputFileName.Text + '@' + puns.Count);
+            //Funcs.ActualSaving(temp,OutputFileName.Text + '@' + puns.Count);
             OutputFileName.Text += '_';
         }
 
@@ -82,7 +84,7 @@ namespace PictureCreation
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            Funcs.DirPath = OutputDirString.Text;
+            //Funcs.DirPath = OutputDirString.Text;
         }
 
 
