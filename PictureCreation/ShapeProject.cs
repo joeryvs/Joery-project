@@ -105,8 +105,6 @@ namespace PictureCreation
         {
             var savingobj = new CanvasSaving(OutputDirString.Text);
             savingobj.ToSave(Random.Shared.UniqueString(), Canvas);
-            //Funcs.DirPath = OutputDirString.Text;
-            //Funcs.ToSave(Funcs.randomstr(), Canvas);
         }
 
         private void NextLineClick(object sender, EventArgs e)
@@ -220,7 +218,7 @@ namespace PictureCreation
             System.Diagnostics.Debug.WriteLine(w.GetType());
             if (w != null)
             {
-                helper.ChangeShape(w.ToString());
+                helper.TryChangeShape(w.ToString());
             }
         }
 

@@ -16,9 +16,8 @@ namespace PictureCreation
         public MainFormHelpers()
         {
             theShapes = new();
-            for (int i = 0; i < 3; i++)
+            foreach (Shape s in Enum.GetValues<Shape>())
             {
-                Shape s = (Shape)i;
                 theShapes.Add(s.ToString(), s);
             }
             pen = Pens.Black;
@@ -30,13 +29,16 @@ namespace PictureCreation
             Circle,
             Square,
         }
-        public void ChangeShape(string input)
+        public bool TryChangeShape(string input)
         {
             if (string.IsNullOrEmpty(input))
             {
-                return;
+                return false;
             }
-            bool x = Enum.TryParse(input, out this.shape);
+            bool x = Enum.TryParse(input, out Shape temp);
+            if (x)
+                this.shape = temp;
+            return x;
         }
         public void Draww(PaintEventArgs e)
         {
@@ -47,12 +49,12 @@ namespace PictureCreation
             FillMode fm = FillMode.Winding;
             float w = (float)DrawRect.Width;
             float h = (float)DrawRect.Height;
-            var hexagoncreater = new HexagonCreater();
             switch (shape)
             {
                 case Shape.Hexagon:
                     GraphicsPath path = new();
                     path.Reset();
+                    var hexagoncreater = new HexagonCreater();
                     path.AddLines(hexagoncreater.CreateHexagon(w, h));
                     path.FillMode = fm;
                     if (brush != null)
