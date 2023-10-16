@@ -19,12 +19,7 @@ namespace PictureCreation
             helper.bgColor = Color.Yellow;
             object r = MainFormHelpers.Shape.Circle;
             MainFormHelpers.Shape[] shapes = Enum.GetValues<MainFormHelpers.Shape>();
-            object[] s = new object[shapes.Length];
-            for (int i = 0; i < shapes.Length; i++)
-            {
-                s[i] = shapes[i];
-            }
-            this.ShapeBox.Items.AddRange(s);
+            this.ShapeBox.Items.AddRange(shapes.Select(c => (object)c).ToArray());
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
