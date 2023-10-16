@@ -15,8 +15,8 @@ namespace PictureCreation
             InitializeComponent();
             Brush drawingBrush = Brushes.Transparent;
             Pen pen = new Pen(Color.Black, 5f);
-            helper = new MainFormHelpers() { pen = pen, brush = drawingBrush };
-            helper.bgColor = Color.Yellow;
+            helper = new MainFormHelpers() { pen = pen, brush = drawingBrush , bgColor = Color.Yellow };
+
             object r = MainFormHelpers.Shape.Circle;
             MainFormHelpers.Shape[] shapes = Enum.GetValues<MainFormHelpers.Shape>();
             this.ShapeBox.Items.AddRange(shapes.Select(c => (object)c).ToArray());
@@ -24,7 +24,6 @@ namespace PictureCreation
         private void MainForm_Load(object sender, EventArgs e)
         {
             DialogResult result = FullColor.ShowDialog();
-
             if (result.HasFlag(DialogResult.OK))
             {
                 helper.bgColor = FullColor.Color;
@@ -50,31 +49,7 @@ namespace PictureCreation
             //fbd.SelectedPath = dirrrr;
             DialogResult t = PictureFolder.ShowDialog();
             Debug.WriteLine(t);
-            switch (t)
-            {
-                case DialogResult.None:
-                    break;
-                case DialogResult.OK:
-                    break;
-                case DialogResult.Cancel:
-                    break;
-                case DialogResult.Abort:
-                    break;
-                case DialogResult.Retry:
-                    break;
-                case DialogResult.Ignore:
-                    break;
-                case DialogResult.Yes:
-                    break;
-                case DialogResult.No:
-                    break;
-                case DialogResult.TryAgain:
-                    break;
-                case DialogResult.Continue:
-                    break;
-                default:
-                    break;
-            }
+            
             Debug.WriteLine(PictureFolder.SelectedPath);
             string dirrrr = PictureFolder.SelectedPath;
             if (!System.IO.Directory.Exists(dirrrr))
@@ -106,7 +81,6 @@ namespace PictureCreation
         {
             fileIndex++;
             WordAssignment();
-
         }
 
         private void WordAssignment()
@@ -158,8 +132,6 @@ namespace PictureCreation
                 helper.brush = sb;
                 p.Invalidate();
                 savingobj.ToSave(item.ToString(), p,System.Drawing.Imaging.ImageFormat.Bmp);
-                //Funcs.ToSave(item.ToString(), p);
-                // Thread.Sleep(40);
                 await Task.Delay(40);
             }
             //this.Close();

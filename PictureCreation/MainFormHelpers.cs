@@ -20,6 +20,7 @@ namespace PictureCreation
             {
                 theShapes.Add(s.ToString(), s);
             }
+            brush = Brushes.Transparent;
             pen = Pens.Black;
         }
 
@@ -68,12 +69,12 @@ namespace PictureCreation
         {
             Rectangle DrawRect = rect;
             FillMode fm = FillMode.Winding;
-            float w = (float)DrawRect.Width;
-            float h = (float)DrawRect.Height;
             GraphicsPath path = new();
             path.Reset();
             var hexagoncreater = new HexagonCreater();
-            path.AddLines(hexagoncreater.CreateHexagon(w, h));
+            float w = (float)DrawRect.Width;
+            float h = (float)DrawRect.Height;
+            path.AddLines(hexagoncreater.CreateHexagon(DrawRect));
             path.FillMode = fm;
             if (brush != null)
             {
