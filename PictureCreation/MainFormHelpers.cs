@@ -129,7 +129,6 @@ namespace PictureCreation
                 }
             }
             Debug.WriteLine("canvas succesfull drawn");
-            //Funcs.DirPath = OutputDirString.Text;
             return;
         }
     }

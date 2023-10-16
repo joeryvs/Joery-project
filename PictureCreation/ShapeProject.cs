@@ -96,11 +96,6 @@ namespace PictureCreation
 
         private void Canvas_Paint(object sender, PaintEventArgs e)
         {
-            //object w = ShapeBox.SelectedItem;
-            //if (w != null)
-            //{
-            //    helper.ChangeShape(w.ToString());
-            //}
             helper.ShowPen = TransparentBox.Checked;
             helper.Draww(e);
             return;
@@ -108,8 +103,10 @@ namespace PictureCreation
 
         private void SaveFile(object sender, EventArgs e)
         {
-            Funcs.DirPath = OutputDirString.Text;
-            Funcs.ToSave(Funcs.randomstr(), Canvas);
+            var savingobj = new CanvasSaving(OutputDirString.Text);
+            savingobj.ToSave(Funcs.randomstr(), Canvas);
+            //Funcs.DirPath = OutputDirString.Text;
+            //Funcs.ToSave(Funcs.randomstr(), Canvas);
         }
 
         private void NextLineClick(object sender, EventArgs e)
@@ -155,11 +152,12 @@ namespace PictureCreation
 
 
 
-        async private void LargeTimeIntesifeFunction()
+        async private Task LargeTimeIntesifeFunction()
         {
             PictureBox p = Canvas;
             KnownColor[] qw = Enum.GetValues<KnownColor>();
             if (qw == null) return;
+            var savingobj = new CanvasSaving(OutputDirString.Text);
             foreach (KnownColor item in qw)
             {
                 helper.brush = null;
@@ -168,9 +166,10 @@ namespace PictureCreation
                 SolidBrush sb = new SolidBrush(realCol);
                 helper.brush = sb;
                 p.Invalidate();
-                //Thread.Sleep(50);
-                Funcs.ToSave(item.ToString(), p);
-                Thread.Sleep(40);
+                savingobj.ToSave(item.ToString(), p,System.Drawing.Imaging.ImageFormat.Bmp);
+                //Funcs.ToSave(item.ToString(), p);
+                // Thread.Sleep(40);
+                await Task.Delay(40);
             }
             //this.Close();
             return;
@@ -202,9 +201,11 @@ namespace PictureCreation
             Debug.WriteLine($"{nameof(puns)} has {puns.Count} members");
         }
 
-        private void EndingButton_Click(object sender, EventArgs e)
+        private async void EndingButton_Click(object sender, EventArgs e)
         {
-            LargeTimeIntesifeFunction();
+            var task = LargeTimeIntesifeFunction();
+            await task;
+            this.Close();
         }
 
         private void RedrawButtonClick(object sender, EventArgs e)
