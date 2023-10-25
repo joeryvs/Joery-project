@@ -74,7 +74,7 @@ namespace PictureCreation
         private void SaveFile(object sender, EventArgs e)
         {
             var savingobj = new CanvasSaving(OutputDirString.Text);
-            savingobj.ToSave(Random.Shared.UniqueString(), Canvas);
+            savingobj.ToSave(RandomExtensions.OtherUnique(), Canvas);
         }
 
         private void NextLineClick(object sender, EventArgs e)

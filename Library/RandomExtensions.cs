@@ -10,7 +10,7 @@
         }
         public static string OtherUnique()
         {
-           return System.DateTime.Now.ToShortTimeString();
+            return System.DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss-fff").Replace("-",null);
         }
     }
 }

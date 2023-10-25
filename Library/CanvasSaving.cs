@@ -16,6 +16,7 @@ namespace Library
             Bitmap b = new Bitmap(canv.Width, canv.Height);
             b.MakeTransparent();
             canv.DrawToBitmap(b, new Rectangle(Point.Empty, canv.Size));
+            b.MakeTransparent();
             if (format is null) format = ImageFormat.Png;
             ActualSaving(b, nameOfFile,format);
         }
