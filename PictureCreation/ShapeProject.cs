@@ -1,5 +1,7 @@
 using Library;
 using System.Diagnostics;
+using System.Drawing.Imaging;
+
 namespace PictureCreation
 {
     public partial class ShapeProject : Form
@@ -52,7 +54,7 @@ namespace PictureCreation
             
             Debug.WriteLine(PictureFolder.SelectedPath);
             string dirrrr = PictureFolder.SelectedPath;
-            if (!System.IO.Directory.Exists(dirrrr))
+            if (!Directory.Exists(dirrrr))
             {
                 throw new DirectoryNotFoundException("hello smart person");
             }
@@ -74,7 +76,8 @@ namespace PictureCreation
         private void SaveFile(object sender, EventArgs e)
         {
             var savingobj = new CanvasSaving(OutputDirString.Text);
-            savingobj.ToSave(RandomExtensions.OtherUnique(), Canvas);
+            ImageFormat? format = ImageFormat.Bmp;
+            savingobj.ToSave(RandomExtensions.OtherUnique(), Canvas, format);
         }
 
         private void NextLineClick(object sender, EventArgs e)
@@ -87,11 +90,15 @@ namespace PictureCreation
         {
             if (fileIndex < 0)
                 fileIndex = puns.Count - 1;
+            if (fileIndex < 0 )
+            {
+                return;
+            }
             string fileWord = puns[fileIndex % puns.Count];
             PictureBox pb = Canvas;
             try
             {
-                if (File.Exists(fileWord) is false) return;
+                if (!File.Exists(fileWord)) return;
                 Image im = Image.FromFile(fileWord);
                 if (im == null) return;
                 Debug.WriteLine(fileWord);
