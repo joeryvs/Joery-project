@@ -8,10 +8,10 @@ namespace PictureCreation
     {
         public Brush brush;
         public Pen pen;
-        public Color bgColor;
+        public Color bgColor = Color.Transparent;
         public bool ShowPen = false;
-        public Shape shape = Shape.Hexagon;
-        Dictionary<string, Shape> theShapes;
+        public Shape shape = Shape.Square;
+        private readonly Dictionary<string, Shape> theShapes;
 
         public MainFormHelpers()
         {
@@ -26,9 +26,9 @@ namespace PictureCreation
 
         public enum Shape
         {
+            Square,
             Hexagon,
             Circle,
-            Square,
         }
         public bool TryChangeShape(string input)
         {

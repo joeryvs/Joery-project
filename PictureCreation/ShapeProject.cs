@@ -17,7 +17,7 @@ namespace PictureCreation
             InitializeComponent();
             Brush drawingBrush = Brushes.Transparent;
             Pen pen = new Pen(Color.Black, 5f);
-            helper = new MainFormHelpers() { pen = pen, brush = drawingBrush , bgColor = Color.Yellow };
+            helper = new MainFormHelpers() { pen = pen, brush = drawingBrush , bgColor = Color.Transparent };
 
             object r = MainFormHelpers.Shape.Circle;
             MainFormHelpers.Shape[] shapes = Enum.GetValues<MainFormHelpers.Shape>();
@@ -25,12 +25,12 @@ namespace PictureCreation
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
-            DialogResult result = FullColor.ShowDialog();
-            if (result.HasFlag(DialogResult.OK))
-            {
-                helper.bgColor = FullColor.Color;
-            }
-            else helper.bgColor = Color.White;
+            //DialogResult result = FullColor.ShowDialog();
+            //if (result.HasFlag(DialogResult.OK))
+            //{
+            //    helper.bgColor = FullColor.Color;
+            //}
+            //else helper.bgColor = Color.White;
 
 
             const int width = 256;
@@ -185,10 +185,7 @@ namespace PictureCreation
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            object? w = ShapeBox.SelectedItem;
-            ListBox.SelectedObjectCollection? q = ShapeBox.SelectedItems;
-            var t = ShapeBox.SelectionMode;
-
+            object w = ShapeBox.SelectedItem;
             System.Diagnostics.Debug.WriteLine(w.GetType());
             if (w != null)
             {
