@@ -22,11 +22,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Update="ShapeProject.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>ShapeProject.resx</DependentUpon>
-    </Compile>
+
   </ItemGroup>
 
   <ItemGroup>
