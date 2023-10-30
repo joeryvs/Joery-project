@@ -170,7 +170,7 @@ namespace PictureCreation
             // 
             // EndingButton
             // 
-            this.EndingButton.Location = new System.Drawing.Point(53, 84);
+            this.EndingButton.Location = new System.Drawing.Point(22, 69);
             this.EndingButton.Name = "EndingButton";
             this.EndingButton.Size = new System.Drawing.Size(140, 41);
             this.EndingButton.TabIndex = 1;
@@ -255,7 +255,7 @@ namespace PictureCreation
             this.PictureFolder.Description = "Select a folder with pictures";
             this.PictureFolder.SelectedPath = "C:\\Users\\Universiteit Utrecht\\Desktop\\FoxBoy\\edited";
             // 
-            // MainForm
+            // ShapeProject
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -263,7 +263,7 @@ namespace PictureCreation
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.Canvas);
-            this.Name = "MainForm";
+            this.Name = "ShapeProject";
             this.Text = "Picture Creation Proces";
             this.Shown += new System.EventHandler(this.MainForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.Canvas)).EndInit();
