@@ -1,6 +1,13 @@
 using Library;
 using System.Diagnostics;
 using System.Drawing.Imaging;
+using System;
+using System.Drawing;
+using System.Collections.Generic;
+using System.Windows.Forms;
+using System.IO;
+using System.Threading.Tasks;
+using System.Linq;
 
 namespace PictureCreation
 {
@@ -77,7 +84,8 @@ namespace PictureCreation
         {
             var savingobj = new CanvasSaving(OutputDirString.Text);
             ImageFormat? format = ImageFormat.Bmp;
-            savingobj.ToSave(RandomExtensions.OtherUnique(), Canvas, format);
+            string savePath = RandomExtensions.OtherUnique();
+            savingobj.ToSave(savePath, Canvas, format);
         }
 
         private void NextLineClick(object sender, EventArgs e)

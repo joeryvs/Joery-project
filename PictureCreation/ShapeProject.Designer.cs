@@ -1,4 +1,6 @@
-﻿namespace PictureCreation
+﻿using System.Windows.Forms;
+
+namespace PictureCreation
 {
     partial class ShapeProject
     {
