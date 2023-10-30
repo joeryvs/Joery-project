@@ -17,7 +17,7 @@ namespace PictureCreation
         Random random = new Random();
         int fileIndex = 0;
         List<string> puns = new();
-
+        string? currentFile = null;
 
         public ShapeProject()
         {
@@ -75,7 +75,7 @@ namespace PictureCreation
 
         private void Canvas_Paint(object sender, PaintEventArgs e)
         {
-            helper.ShowPen = TransparentBox.Checked;
+            helper.ShowPen = BorderBox.Checked;
             helper.Draww(e);
             return;
         }
@@ -85,6 +85,14 @@ namespace PictureCreation
             var savingobj = new CanvasSaving(OutputDirString.Text);
             ImageFormat? format = ImageFormat.Bmp;
             string savePath = RandomExtensions.OtherUnique();
+            if (FileNameBox.Checked)
+            {
+                if (currentFile != null)
+                {
+                    var q = currentFile.Split(Path.DirectorySeparatorChar).Last();
+                    savePath = Path.GetFileNameWithoutExtension(q);
+                }
+            }
             savingobj.ToSave(savePath, Canvas, format);
         }
 
@@ -103,6 +111,7 @@ namespace PictureCreation
                 return;
             }
             string fileWord = puns[fileIndex % puns.Count];
+            currentFile = fileWord;
             PictureBox pb = Canvas;
             try
             {
@@ -140,8 +149,6 @@ namespace PictureCreation
             var savingobj = new CanvasSaving(OutputDirString.Text);
             foreach (KnownColor item in qw)
             {
-                helper.brush = null;
-                if (item == null) continue;
                 Color realCol = Color.FromKnownColor(item);
                 SolidBrush sb = new SolidBrush(realCol);
                 helper.brush = sb;
@@ -206,5 +213,6 @@ namespace PictureCreation
             NumericUpDown numericUpDown = (NumericUpDown)sender;
             helper.pen = new Pen(Color.Black, (float)numericUpDown.Value);
         }
+
     }
 }

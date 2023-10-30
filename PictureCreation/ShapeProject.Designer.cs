@@ -34,7 +34,7 @@ namespace PictureCreation
             this.SaveButton = new System.Windows.Forms.Button();
             this.NewLineButton = new System.Windows.Forms.Button();
             this.PrevButton = new System.Windows.Forms.Button();
-            this.TransparentBox = new System.Windows.Forms.CheckBox();
+            this.BorderBox = new System.Windows.Forms.CheckBox();
             this.CanvasWidth = new System.Windows.Forms.NumericUpDown();
             this.CanvasHeight = new System.Windows.Forms.NumericUpDown();
             this.OutputDirString = new System.Windows.Forms.TextBox();
@@ -47,6 +47,7 @@ namespace PictureCreation
             this.ShapeBox = new System.Windows.Forms.ListBox();
             this.FullColor = new System.Windows.Forms.ColorDialog();
             this.PictureFolder = new System.Windows.Forms.FolderBrowserDialog();
+            this.FileNameBox = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.Canvas)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CanvasWidth)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CanvasHeight)).BeginInit();
@@ -95,16 +96,16 @@ namespace PictureCreation
             this.PrevButton.UseVisualStyleBackColor = true;
             this.PrevButton.Click += new System.EventHandler(this.PrevButton_Click);
             // 
-            // TransparentBox
+            // BorderBox
             // 
-            this.TransparentBox.AutoSize = true;
-            this.TransparentBox.Location = new System.Drawing.Point(230, 39);
-            this.TransparentBox.Name = "TransparentBox";
-            this.TransparentBox.Size = new System.Drawing.Size(206, 24);
-            this.TransparentBox.TabIndex = 2;
-            this.TransparentBox.Text = "which shape do you prefer";
-            this.TransparentBox.UseVisualStyleBackColor = true;
-            this.TransparentBox.Click += new System.EventHandler(this.RedrawButtonClick);
+            this.BorderBox.AutoSize = true;
+            this.BorderBox.Location = new System.Drawing.Point(230, 39);
+            this.BorderBox.Name = "BorderBox";
+            this.BorderBox.Size = new System.Drawing.Size(172, 24);
+            this.BorderBox.TabIndex = 2;
+            this.BorderBox.Text = "show a black border?";
+            this.BorderBox.UseVisualStyleBackColor = true;
+            this.BorderBox.Click += new System.EventHandler(this.RedrawButtonClick);
             // 
             // CanvasWidth
             // 
@@ -144,7 +145,7 @@ namespace PictureCreation
             // 
             // OutputDirString
             // 
-            this.OutputDirString.Location = new System.Drawing.Point(230, 69);
+            this.OutputDirString.Location = new System.Drawing.Point(168, 95);
             this.OutputDirString.Name = "OutputDirString";
             this.OutputDirString.Size = new System.Drawing.Size(305, 27);
             this.OutputDirString.TabIndex = 4;
@@ -156,7 +157,8 @@ namespace PictureCreation
             this.panel1.Controls.Add(this.OutputDirString);
             this.panel1.Controls.Add(this.EndingButton);
             this.panel1.Controls.Add(this.SaveButton);
-            this.panel1.Controls.Add(this.TransparentBox);
+            this.panel1.Controls.Add(this.FileNameBox);
+            this.panel1.Controls.Add(this.BorderBox);
             this.panel1.Controls.Add(this.CanvasWidth);
             this.panel1.Controls.Add(this.CanvasHeight);
             this.panel1.Controls.Add(this.button1);
@@ -255,6 +257,17 @@ namespace PictureCreation
             this.PictureFolder.Description = "Select a folder with pictures";
             this.PictureFolder.SelectedPath = "C:\\Users\\Universiteit Utrecht\\Desktop\\FoxBoy\\edited";
             // 
+            // FileNameBox
+            // 
+            this.FileNameBox.AutoSize = true;
+            this.FileNameBox.Location = new System.Drawing.Point(230, 65);
+            this.FileNameBox.Name = "FileNameBox";
+            this.FileNameBox.Size = new System.Drawing.Size(187, 24);
+            this.FileNameBox.TabIndex = 2;
+            this.FileNameBox.Text = "keep original filename?";
+            this.FileNameBox.UseVisualStyleBackColor = true;
+            this.FileNameBox.Click += new System.EventHandler(this.RedrawButtonClick);
+            // 
             // ShapeProject
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -283,7 +296,7 @@ namespace PictureCreation
         private Button SaveButton;
         private Button NewLineButton;
         private Button PrevButton;
-        private CheckBox TransparentBox;
+        private CheckBox BorderBox;
         private NumericUpDown CanvasWidth;
         private NumericUpDown CanvasHeight;
         private TextBox OutputDirString;
@@ -296,5 +309,6 @@ namespace PictureCreation
         private ColorDialog FullColor;
         private NumericUpDown PenWidth;
         private FolderBrowserDialog PictureFolder;
+        private CheckBox FileNameBox;
     }
 }
