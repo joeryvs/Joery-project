@@ -86,7 +86,7 @@ namespace PictureCreation
         private void SaveFile(object sender, EventArgs e)
         {
             var savingobj = new CanvasSaving(OutputDirString.Text);
-            ImageFormat? format = ImageFormat.Bmp;
+            ImageFormat format = formatStorage.Format;
             string savePath = RandomExtensions.OtherUnique();
             if (FileNameBox.Checked)
             {
@@ -219,37 +219,12 @@ namespace PictureCreation
 
         private void FormatBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-
-        }
-    }
-    class FormatStorage
-    {
-        public ImageFormat Format { get; set; } = ImageFormat.Bmp;
-
-        private Dictionary<string, ImageFormat> keyValuePairs;
-        public FormatStorage()
-        {
-            keyValuePairs = new();
-            ImageFormat[] d = new ImageFormat[] { ImageFormat.Bmp, ImageFormat.Png, ImageFormat.Jpeg, ImageFormat.Gif };
-            foreach (var item in d)
+            object w = FormatBox.SelectedItem;
+            System.Diagnostics.Debug.WriteLine(w.GetType());
+            if (w != null)
             {
-                keyValuePairs.Add(item.ToString(), item);
+                formatStorage.TryChangeFormat(w.ToString());
             }
-
-        }
-
-        public bool TryChangeFormat(string s)
-        {
-            if (keyValuePairs.TryGetValue(s, out var format))
-            {
-                Format = format;
-                return true;
-            }
-            return false;
-        }
-        public IEnumerable<string> GetValidFormatStrings()
-        {
-            return keyValuePairs.Keys.ToArray();
         }
     }
 }
