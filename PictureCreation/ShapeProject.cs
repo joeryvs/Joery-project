@@ -1,13 +1,13 @@
 using Library;
-using System.Diagnostics;
-using System.Drawing.Imaging;
 using System;
-using System.Drawing;
 using System.Collections.Generic;
-using System.Windows.Forms;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
-using System.Threading.Tasks;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace PictureCreation
 {
@@ -15,6 +15,7 @@ namespace PictureCreation
     {
         MainFormHelpers helper;
         Random random = new Random();
+        FormatStorage formatStorage;
         int fileIndex = 0;
         List<string> puns = new();
         string? currentFile = null;
@@ -24,11 +25,13 @@ namespace PictureCreation
             InitializeComponent();
             Brush drawingBrush = Brushes.Transparent;
             Pen pen = new Pen(Color.Black, 5f);
-            helper = new MainFormHelpers() { pen = pen, brush = drawingBrush , bgColor = Color.Transparent };
+            helper = new MainFormHelpers() { pen = pen, brush = drawingBrush, bgColor = Color.Transparent };
 
             object r = MainFormHelpers.Shape.Circle;
             MainFormHelpers.Shape[] shapes = Enum.GetValues<MainFormHelpers.Shape>();
             this.ShapeBox.Items.AddRange(shapes.Select(c => (object)c).ToArray());
+            formatStorage = new();
+            this.FormatBox.Items.AddRange(formatStorage.GetValidFormatStrings().Select(c => (object)c).ToArray());
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
@@ -58,7 +61,7 @@ namespace PictureCreation
             //fbd.SelectedPath = dirrrr;
             DialogResult t = PictureFolder.ShowDialog();
             Debug.WriteLine(t);
-            
+
             Debug.WriteLine(PictureFolder.SelectedPath);
             string dirrrr = PictureFolder.SelectedPath;
             if (!Directory.Exists(dirrrr))
@@ -106,7 +109,7 @@ namespace PictureCreation
         {
             if (fileIndex < 0)
                 fileIndex = puns.Count - 1;
-            if (fileIndex < 0 )
+            if (fileIndex < 0)
             {
                 return;
             }
@@ -153,7 +156,7 @@ namespace PictureCreation
                 SolidBrush sb = new SolidBrush(realCol);
                 helper.brush = sb;
                 p.Invalidate();
-                savingobj.ToSave(item.ToString(), p,System.Drawing.Imaging.ImageFormat.Bmp);
+                savingobj.ToSave(item.ToString(), p, ImageFormat.Bmp);
                 await Task.Delay(40);
             }
             //this.Close();
@@ -214,5 +217,39 @@ namespace PictureCreation
             helper.pen = new Pen(Color.Black, (float)numericUpDown.Value);
         }
 
+        private void FormatBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+    }
+    class FormatStorage
+    {
+        public ImageFormat Format { get; set; } = ImageFormat.Bmp;
+
+        private Dictionary<string, ImageFormat> keyValuePairs;
+        public FormatStorage()
+        {
+            keyValuePairs = new();
+            ImageFormat[] d = new ImageFormat[] { ImageFormat.Bmp, ImageFormat.Png, ImageFormat.Jpeg, ImageFormat.Gif };
+            foreach (var item in d)
+            {
+                keyValuePairs.Add(item.ToString(), item);
+            }
+
+        }
+
+        public bool TryChangeFormat(string s)
+        {
+            if (keyValuePairs.TryGetValue(s, out var format))
+            {
+                Format = format;
+                return true;
+            }
+            return false;
+        }
+        public IEnumerable<string> GetValidFormatStrings()
+        {
+            return keyValuePairs.Keys.ToArray();
+        }
     }
 }

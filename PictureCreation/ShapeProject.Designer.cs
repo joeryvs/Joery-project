@@ -40,6 +40,7 @@ namespace PictureCreation
             this.OutputDirString = new System.Windows.Forms.TextBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.EndingButton = new System.Windows.Forms.Button();
+            this.FileNameBox = new System.Windows.Forms.CheckBox();
             this.button1 = new System.Windows.Forms.Button();
             this.DirButton = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -47,7 +48,7 @@ namespace PictureCreation
             this.ShapeBox = new System.Windows.Forms.ListBox();
             this.FullColor = new System.Windows.Forms.ColorDialog();
             this.PictureFolder = new System.Windows.Forms.FolderBrowserDialog();
-            this.FileNameBox = new System.Windows.Forms.CheckBox();
+            this.FormatBox = new System.Windows.Forms.ListBox();
             ((System.ComponentModel.ISupportInitialize)(this.Canvas)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CanvasWidth)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CanvasHeight)).BeginInit();
@@ -180,6 +181,17 @@ namespace PictureCreation
             this.EndingButton.UseVisualStyleBackColor = true;
             this.EndingButton.Click += new System.EventHandler(this.EndingButton_Click);
             // 
+            // FileNameBox
+            // 
+            this.FileNameBox.AutoSize = true;
+            this.FileNameBox.Location = new System.Drawing.Point(230, 65);
+            this.FileNameBox.Name = "FileNameBox";
+            this.FileNameBox.Size = new System.Drawing.Size(187, 24);
+            this.FileNameBox.TabIndex = 2;
+            this.FileNameBox.Text = "keep original filename?";
+            this.FileNameBox.UseVisualStyleBackColor = true;
+            this.FileNameBox.Click += new System.EventHandler(this.RedrawButtonClick);
+            // 
             // button1
             // 
             this.button1.Location = new System.Drawing.Point(542, 74);
@@ -203,10 +215,11 @@ namespace PictureCreation
             // panel2
             // 
             this.panel2.Controls.Add(this.PenWidth);
+            this.panel2.Controls.Add(this.FormatBox);
             this.panel2.Controls.Add(this.ShapeBox);
             this.panel2.Location = new System.Drawing.Point(593, 35);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(200, 208);
+            this.panel2.Size = new System.Drawing.Size(200, 310);
             this.panel2.TabIndex = 6;
             // 
             // PenWidth
@@ -257,16 +270,15 @@ namespace PictureCreation
             this.PictureFolder.Description = "Select a folder with pictures";
             this.PictureFolder.SelectedPath = "C:\\Users\\Universiteit Utrecht\\Desktop\\FoxBoy\\edited";
             // 
-            // FileNameBox
+            // FormatBox
             // 
-            this.FileNameBox.AutoSize = true;
-            this.FileNameBox.Location = new System.Drawing.Point(230, 65);
-            this.FileNameBox.Name = "FileNameBox";
-            this.FileNameBox.Size = new System.Drawing.Size(187, 24);
-            this.FileNameBox.TabIndex = 2;
-            this.FileNameBox.Text = "keep original filename?";
-            this.FileNameBox.UseVisualStyleBackColor = true;
-            this.FileNameBox.Click += new System.EventHandler(this.RedrawButtonClick);
+            this.FormatBox.FormattingEnabled = true;
+            this.FormatBox.ItemHeight = 20;
+            this.FormatBox.Location = new System.Drawing.Point(50, 159);
+            this.FormatBox.Name = "FormatBox";
+            this.FormatBox.Size = new System.Drawing.Size(150, 104);
+            this.FormatBox.TabIndex = 0;
+            this.FormatBox.SelectedIndexChanged += new System.EventHandler(this.FormatBox_SelectedIndexChanged);
             // 
             // ShapeProject
             // 
@@ -310,5 +322,6 @@ namespace PictureCreation
         private NumericUpDown PenWidth;
         private FolderBrowserDialog PictureFolder;
         private CheckBox FileNameBox;
+        private ListBox FormatBox;
     }
 }
